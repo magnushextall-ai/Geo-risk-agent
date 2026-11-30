@@ -62,7 +62,7 @@ TEMPLATE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geopolitical Risk Tracker</title>
-<meta name="description" content="A daily, AI-assisted assessment of geopolitical risk from international news and GDELT conflict data.">
+<meta name="description" content="A daily assessment of geopolitical risk from international news and GDELT conflict data.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -174,7 +174,7 @@ code{font-size:12px;background:var(--grid);padding:1px 4px;border-radius:4px}
 .globe-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:860px){.globe-wrap{grid-template-columns:1fr}}
 .globe-stage{position:relative}
-#globe{display:block;width:100%;height:auto;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+#globe{display:block;margin:0 auto;touch-action:none;cursor:grab;user-select:none}
 #globe:active{cursor:grabbing}
 #globe .ocean{fill:var(--ocean)}#globe .grat{fill:none;stroke:var(--landline);stroke-width:.5;opacity:.6}
 #globe .land{stroke:var(--landline);stroke-width:.6}
@@ -200,10 +200,16 @@ code{font-size:12px;background:var(--grid);padding:1px 4px;border-radius:4px}
 .glist .t{font-size:14px;font-weight:500}.glist .d{font-size:12px;color:var(--muted)}
 .gdetail h4{font:600 20px/1.25 var(--serif);margin:8px 0 4px}
 .gdetail ul{margin:10px 0 0;padding-left:18px;font-size:13px}.gdetail li{margin:4px 0}
+.mapdark{--surface:#101a38;--ink:#eef3fa;--ink2:#bac7da;--muted:#8d9db6;--rule:#26375c;--hover:#18264a;--border:rgba(255,255,255,.07);background:#0e1631;color:var(--ink);border-color:#0e1631}
+.mapdark .glist .t{color:var(--ink)}.mapdark a{color:var(--ink)}
+.hleg{margin-top:12px}.hleg .bar{display:flex;height:12px;border-radius:2px;overflow:hidden}.hleg .bar span{flex:1}
+.hleg .ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;font-variant-numeric:tabular-nums}
+.yleg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);margin-top:12px}.yleg span{width:22px;height:3px;background:#ffe14a;border-radius:2px}
 .shleg{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;margin-top:8px}
 .shleg span{width:18px;height:10px;border-radius:2px;display:inline-block}
 footer{color:var(--muted);font-size:13px;padding:8px 0 40px;border-top:1px solid var(--rule)}
 footer p{margin:10px 0 0;max-width:80ch}
+footer .fine{font-size:11px;color:var(--muted);opacity:.85}
 /* filters */
 select{max-width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:6px 8px}
 /* ---------- hero */
@@ -213,7 +219,7 @@ select{max-width:100%;font:inherit;font-size:14px;color:var(--ink);background:va
 .hero-title{font:600 clamp(40px,7.4vw,104px)/0.98 var(--serif);letter-spacing:-.025em;margin:0}
 .hero-sub{font-size:clamp(14px,1.4vw,17px);color:#9fb2ca;margin:16px auto 0;max-width:60ch}
 .hero-globe{position:relative;flex:1;width:100%;min-height:0;display:flex;align-items:center;justify-content:center}
-#heroGlobe{display:block;width:auto;height:100%;max-width:100%;overflow:visible}
+#heroGlobe{display:block;flex:none}
 .hero-cap{position:absolute;right:max(16px,6vw);bottom:12vh;max-width:330px;background:rgba(10,20,34,.82);border:1px solid #2a4363;border-radius:10px;padding:16px 18px;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s;backdrop-filter:blur(6px)}
 .hero-cap.on{opacity:1;transform:none}
 .hero-cap .k{color:#9fb2ca;font-size:13px}
@@ -224,7 +230,7 @@ select{max-width:100%;font:inherit;font-size:14px;color:var(--ink);background:va
 .hero-cue::after{content:"";width:1px;height:28px;background:linear-gradient(#9fb2ca,transparent)}
 .hero-fallback{color:#9fb2ca;font-size:14px}
 @media (max-width:700px){.hero-cap{left:16px;right:16px;bottom:9vh;max-width:none}
-  #heroGlobe{width:150vw;height:auto;max-width:none;flex:none}.hero-globe{align-items:flex-start;padding-top:2vh}}
+  .hero-globe{align-items:flex-start;padding-top:2vh}}
 /* ---------- side menu */
 .side{position:fixed;top:0;left:0;bottom:0;width:236px;z-index:20;background:var(--surface);border-right:1px solid var(--rule);
   padding:22px 18px;display:flex;flex-direction:column;gap:22px;transform:translateX(-100%);transition:transform .35s ease;overflow-y:auto}
@@ -270,7 +276,7 @@ select{max-width:100%;font:inherit;font-size:14px;color:var(--ink);background:va
 <header class="hero" id="hero">
 <div class="hero-pin">
 <div class="hero-text" id="heroText"><h1 class="hero-title">Geopolitical Risk Tracker</h1><p class="hero-sub" id="when"></p></div>
-<div class="hero-globe"><svg id="heroGlobe" role="img" aria-label="Globe of today's reported geopolitical events, coloured by severity"></svg>
+<div class="hero-globe"><canvas id="heroGlobe" role="img" aria-label="Night-time globe with lights where geopolitical events are happening, brighter where they are more severe"></canvas>
 <div class="hero-cap" id="heroCap" aria-live="polite"></div></div>
 <a class="hero-cue" href="#overview">Scroll to explore</a>
 </div></header>
@@ -302,37 +308,37 @@ select{max-width:100%;font:inherit;font-size:14px;color:var(--ink);background:va
 <div class="stats" id="stats"></div>
 <div class="grid2" style="margin-bottom:16px">
 <div class="block" style="margin:0"><h2>Unusual conflict activity</h2><p class="note">GDELT conflict events in the last 7 days compared with each country's own norm.</p><ul class="chg" id="chgGdelt"></ul></div>
-<div class="block" style="margin:0"><h2>Next forecast deadlines</h2><p class="note">Probability that the answer will be yes.</p><div class="pkey"><span><i class="pbar" style="width:22px;height:8px;margin:0;min-width:0;background:var(--s1)"></i>Claude</span><span><i style="width:3px;height:14px;background:var(--ink);border-radius:2px"></i>You</span></div><ul class="chg glance" id="fcGlance"></ul><a class="more" href="#forecasts">All forecasts and scores</a></div>
+<div class="block" style="margin:0"><h2>Next forecast deadlines</h2><p class="note">Probability that the answer will be yes.</p><div class="pkey"><span><i class="pbar" style="width:22px;height:8px;margin:0;min-width:0;background:var(--s1)"></i>Model</span><span><i style="width:3px;height:14px;background:var(--ink);border-radius:2px"></i><span id="kMe">Analyst</span></span></div><ul class="chg glance" id="fcGlance"></ul><a class="more" href="#forecasts">All forecasts and scores</a></div>
 </div>
 <div class="block"><h2>Daily risk index</h2><p class="note">Sum of severity across each day's distinct events, each story counted once at its highest severity.</p><div id="trend"></div></div>
-<details class="fold" id="topFold"><summary><span class="sec-h" id="topTitle">Highest-severity headlines</span></summary><div class="body"><p class="note">Severity 4–5, newest first, one headline per event, with Claude's reason for the rating.</p><div id="top"></div></div></details>
+<details class="fold" id="topFold"><summary><span class="sec-h" id="topTitle">Highest-severity headlines</span></summary><div class="body"><p class="note">Severity 4–5, newest first, one headline per event, with the reason for each rating.</p><div id="top"></div></div></details>
 </section>
 
 <section class="sec" id="events" aria-labelledby="h-events"><header class="sec-head"><h2 id="h-events">Events</h2><p>Every story the tracker is following, with repeat coverage grouped so each one counts once.</p></header>
 <div class="block">
-<p class="note">Coverage grouped into distinct stories by Claude over the last 14 days. Select a row to see its headlines.</p>
+<p class="note">Coverage grouped into distinct stories over the last 14 days. Select a row to see its headlines.</p>
 <div id="events"></div>
 <details class="inline"><summary>How status is decided</summary><p>Each event's last 3 days are compared with the 7 days before. <b>Escalating</b>: severity up at least a point (with 2+ reports) or coverage up 50% or more (with 4+ reports). <b>Cooling</b>: severity down a point or coverage halved. <b>New</b>: first reported in the last 3 days. <b>Quiet</b>: no reports in 3 days.</p></details></div>
 </section>
 
 <section class="sec" id="forecasts" aria-labelledby="h-forecasts"><header class="sec-head"><h2 id="h-forecasts">Forecasts</h2><p>Specific, dated predictions about the situations being tracked, scored once they resolve.</p></header>
 <div class="block">
-<p class="note">Each week the agent makes specific yes/no forecasts with deadlines. When a deadline passes it checks the news to see what happened, and every forecaster is scored with the Brier score: lower is better, 0 is perfect, and always saying 50% scores 0.25.</p>
+<p class="note">Each week the tracker's model makes specific yes/no forecasts with deadlines, set against the analyst's own. When a deadline passes the news is checked to see what happened, and both forecasters are scored with the Brier score: lower is better, 0 is perfect, and always saying 50% scores 0.25.</p>
 <div class="mini" id="fcScore"></div>
 <h3>Open</h3><div id="fcOpen"></div>
 <h3 style="margin-top:22px">Resolved</h3><div id="fcDone"></div>
-<details class="inline" style="margin-top:14px"><summary>Add your own forecasts</summary><p>Open <code>my_forecasts.csv</code> in the GitHub repository, select the pencil icon and add a line with the forecast ID and your probability, for example <code>F261022-1,35%</code>. Add <code>yes</code> or <code>no</code> as a third value to settle an outcome yourself. Your forecasts appear after the next daily run.</p></details></div>
+<details class="inline" style="margin-top:14px"><summary>How analyst forecasts are recorded</summary><p>Analyst probabilities are kept in <code>my_forecasts.csv</code> in the repository, one line per forecast ID, for example <code>F261022-1,35%</code>. A third value of <code>yes</code> or <code>no</code> settles an outcome by hand. Changes appear after the next daily update.</p></details></div>
 </section>
 
 <section class="sec" id="energy" aria-labelledby="h-energy"><header class="sec-head"><h2 id="h-energy">Energy security</h2><p>Risks to oil and gas routes, Russian energy, critical minerals, the Arctic and energy infrastructure.</p></header>
 <div class="block">
-<p class="note" id="enote">Headlines with an energy-security dimension, tagged by Claude on top of their main risk type.</p>
+<p class="note" id="enote">Headlines with an energy-security dimension, tagged on top of their main risk type.</p>
 <h3>Chokepoint watch</h3><div class="choke" id="choke"></div>
 <div class="grid2">
 <div><h3>Energy items by theme</h3><p class="note">An item can carry more than one theme.</p><div id="ethemes"></div></div>
 <div><h3>Daily energy risk index</h3><p class="note">Sum of severity across energy-tagged items each day.</p><div id="etrend"></div></div>
 </div></div>
-<details class="fold"><summary><span class="sec-h" id="eTitle">Energy headlines</span></summary><div class="body"><p class="note">Most severe first, with Claude's note on the energy implication.</p><div id="elist"></div></div></details>
+<details class="fold"><summary><span class="sec-h" id="eTitle">Energy headlines</span></summary><div class="body"><p class="note">Most severe first, with a note on the energy implication of each.</p><div id="elist"></div></div></details>
 </section>
 
 <section class="sec" id="breakdown" aria-labelledby="h-breakdown"><header class="sec-head"><h2 id="h-breakdown">Breakdown</h2><p>How events divide by type and region, set against GDELT's independent count of conflict events.</p></header>
@@ -349,18 +355,19 @@ select{max-width:100%;font:inherit;font-size:14px;color:var(--ink);background:va
 </div>
 </section>
 
-<section class="sec" id="map" aria-labelledby="h-map"><header class="sec-head"><h2 id="h-map">Explore the map</h2><p>Rotate and zoom the globe to see where events are happening, sized and coloured by how severe they are.</p></header>
-<div class="block">
-<p class="note">Each marker is one distinct event, placed where it is happening. Size and colour show severity, not how often it was reported, so a single grave event stands out more than a minor story covered many times.</p>
+<section class="sec" id="map" aria-labelledby="h-map"><header class="sec-head"><h2 id="h-map">Explore the map</h2><p>Rotate and zoom the globe to see where the most serious risks are concentrated.</p></header>
+<div class="block mapdark">
+<p class="note">A heat map of where serious events are happening. Each area takes the severity of the worst event near it, so many minor stories cannot add up to look like one grave one. Countries outlined in yellow have a severity 5 event.</p>
 <div class="globe-wrap">
-<div class="globe-stage"><div class="gbox"><svg id="globe" role="img" aria-label="Interactive globe of geopolitical events, sized and coloured by severity"></svg>
+<div class="globe-stage"><div class="gbox"><canvas id="globe" role="img" aria-label="Interactive heat map globe of geopolitical risk by severity"></canvas>
 <div class="gctl"><button id="gIn" aria-label="Zoom in">+</button><button id="gOut" aria-label="Zoom out">−</button><button id="gReset" class="txt" aria-label="Reset view">Reset</button></div></div>
-<p class="ghint" id="ghint">Drag to rotate. Scroll or pinch to zoom. Select a marker for details.</p>
+<p class="ghint" id="ghint">Drag to rotate. Scroll or pinch to zoom. Select a country for its events.</p>
 <p class="note" id="gNote" style="margin:6px 0 0"></p></div>
 <div class="gside">
 <h3>Show</h3><div class="seg" id="gSev" role="group" aria-label="Minimum severity"><button data-v="1" aria-pressed="true">All</button><button data-v="3" aria-pressed="false">3+</button><button data-v="4" aria-pressed="false">4+</button><button data-v="5" aria-pressed="false">5 only</button></div>
-<h3>Severity</h3><div class="slegend" id="gLegend"></div>
-<h3>Shade countries by</h3><select id="gShade" aria-label="Shade countries by"><option value="sev">Highest severity</option><option value="count">Number of events</option><option value="">No shading</option></select><div class="shleg" id="gShLeg"></div>
+<h3>Colour shows</h3><select id="gMode" aria-label="Colour shows"><option value="sev">Highest severity nearby</option><option value="count">Volume of events</option></select>
+<div class="hleg" id="gLeg"></div>
+<div class="yleg"><span></span>Country with a severity 5 event</div>
 <div id="gSide" style="margin-top:20px"></div>
 </div></div>
 </div>
@@ -377,6 +384,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function showTip(e,h){tip.innerHTML=h;tip.style.display='block';const x=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+12)+'px'}
 function hideTip(){tip.style.display='none'}
 const day=s=>s.slice(0,10);
+const ME=(D.author&&D.author.name)?D.author.name.split(' ')[0]:'Analyst';
 const dedupe=list=>{const m=new Map();list.forEach(r=>{const k=r.event_id||('a:'+r.fetched_at+r.title);const c=m.get(k);if(!c||r.severity>c.severity)m.set(k,r)});return [...m.values()]};
 const themesOf=r=>(r.energy_themes||'').split(',').filter(Boolean);
 Object.entries(D.energy||{}).forEach(([k,l])=>$('fLens').insertAdjacentHTML('beforeend',`<option value="${k}">Energy: ${esc(l)}</option>`));
@@ -385,9 +393,10 @@ const regions=[...new Set([...D.rows,...(D.gdelt||[])].map(r=>r.region).filter(B
 regions.forEach(r=>$('fRegion').insertAdjacentHTML('beforeend',`<option>${esc(r)}</option>`));
 (()=>{const a=D.author||{}, gh=location.hostname.endsWith('github.io')?`https://github.com/${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]||''}`:'';
   const nEv=(D.events||[]).filter(e=>e.status!=='Quiet').length;
-  $('when').textContent=`An AI analyst reading the world's news every morning${nEv?`, now tracking ${nEv} live events`:''}. Updated ${D.generated}`+(a.name?`, by ${a.name}`:'')+'.';
+  $('when').textContent=`${nEv?`Tracking ${nEv} live geopolitical events`:'Tracking geopolitical events'} from the world's news, updated every morning. Last updated ${D.generated}`+(a.name?`. Built by ${a.name}`:'')+'.';
+  $('kMe').textContent=ME;
   $('sideWhen').textContent=`Updated ${D.generated}`;
-  $('foot').innerHTML=`<p>Built with Claude, reading BBC World, Le Monde, Al Jazeera and The Guardian every morning, with GDELT conflict data for comparison.${gh?` <a href="${esc(gh)}">Method and source code</a>.`:''}${a.name?` Made by ${a.url?`<a href="${esc(a.url)}">${esc(a.name)}</a>`:esc(a.name)}.`:''}</p><p>Severity ratings, categories, event groupings and forecasts are model judgements and can be wrong. Check the original reporting before relying on them.</p>`;})();
+  $('foot').innerHTML=`<p>Sources: BBC World, Le Monde, Al Jazeera and The Guardian, with GDELT conflict data for comparison.${gh?` <a href="${esc(gh)}">Method and source code</a>.`:''}${a.name?` Designed and built by ${a.url?`<a href="${esc(a.url)}">${esc(a.name)}</a>`:esc(a.name)}.`:''}</p><p class="fine">Headline classification, event grouping and forecasts are produced with the assistance of a large language model (Anthropic's Claude) and may contain errors. Check the original reporting before relying on them.</p>`;})();
 if(D.run&&D.run.error)$('banner').innerHTML=`<div class="banner" style="border-left-color:var(--crit)"><b>News analysis failed on the last run</b> (${esc(new Date(D.run.started_at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}). ${esc(D.run.error)} The GDELT section is unaffected.</div>`;
 else if(D.demo)$('banner').innerHTML='<div class="banner"><b>Demo data.</b> These rows are synthetic placeholders, not real news. Run <code>python agent.py</code> with an API key to replace them.</div>';
 
@@ -417,7 +426,7 @@ const ST={Escalating:['▲','up'],New:['●','new'],Steady:['–',''],Cooling:['
 const stPill=s=>`<span class="st ${ST[s][1]}">${ST[s][0]} ${s}</span>`;
 const fmtDay=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const pct=p=>p==null?'–':Math.round(p*100)+'%';
-const pbar=(p,me)=>`<div class="pbar" role="img" aria-label="Claude ${pct(p)}${me!=null?', you '+pct(me):''}"><span class="f" style="width:${Math.round(p*100)}%"></span>${me!=null?`<span class="me" style="left:${Math.round(me*100)}%"></span>`:''}</div>`;
+const pbar=(p,me)=>`<div class="pbar" role="img" aria-label="Model ${pct(p)}${me!=null?`, ${ME} `+pct(me):''}"><span class="f" style="width:${Math.round(p*100)}%"></span>${me!=null?`<span class="me" style="left:${Math.round(me*100)}%"></span>`:''}</div>`;
 
 // Most significant = most severe first; status and coverage only break ties between equally severe events.
 const evScore=e=>e.recent_severity*10+({Escalating:3,New:2,Steady:1.5,Cooling:0.5,Quiet:0}[e.status])+Math.min(e.recent_reports,12)/12;
@@ -456,16 +465,16 @@ function fcRender(){
   const F=(D.fc||{}).forecasts||[], S=(D.fc||{}).score||{};
   const tile=(k,v,sub)=>`<div class="cp"><div class="k">${k}</div><div class="n">${v}</div><div class="k">${sub}</div></div>`;
   $('fcScore').innerHTML=tile('Open',S.open||0,'awaiting their deadline')+tile('Resolved',S.resolved||0,'scored so far')
-    +tile("Claude's Brier score",S.ai==null?'–':S.ai.toFixed(3),S.resolved?`over ${plural(S.resolved,'forecast')}`:'none resolved yet')
-    +tile('Your Brier score',S.me==null?'–':S.me.toFixed(3),S.mine_count?`Claude scored ${S.ai_on_mine.toFixed(3)} on the same ${S.mine_count}`:'add yours in my_forecasts.csv');
+    +tile("Model's Brier score",S.ai==null?'–':S.ai.toFixed(3),S.resolved?`over ${plural(S.resolved,'forecast')}`:'none resolved yet')
+    +tile(`${ME}'s Brier score`,S.me==null?'–':S.me.toFixed(3),S.mine_count?`model scored ${S.ai_on_mine.toFixed(3)} on the same ${S.mine_count}`:'none recorded yet');
   const open=F.filter(f=>f.status==='open').sort((a,b)=>a.deadline<b.deadline?-1:1), done=F.filter(f=>f.status!=='open');
   $('nFc').textContent=open.length||'';
-  $('fcGlance').innerHTML=open.slice(0,3).map(f=>`<li><div><p class="fq">${esc(f.question)}</p><div class="d">By ${fmtDay(f.deadline)}</div>${pbar(f.probability,f.my_probability)}</div><div class="big-pct">${pct(f.probability)}<small>Claude${f.my_probability!=null?`, you ${pct(f.my_probability)}`:''}</small></div></li>`).join('')
+  $('fcGlance').innerHTML=open.slice(0,3).map(f=>`<li><div><p class="fq">${esc(f.question)}</p><div class="d">By ${fmtDay(f.deadline)}</div>${pbar(f.probability,f.my_probability)}</div><div class="big-pct">${pct(f.probability)}<small>Model${f.my_probability!=null?`, ${ME} ${pct(f.my_probability)}`:''}</small></div></li>`).join('')
     ||'<li><span class="d">The first forecasts are made on the next daily run.</span></li>';
-  $('fcOpen').innerHTML=open.length?'<div class="tw"><table class="list"><tr><th>Question</th><th>Deadline</th><th>Claude</th><th>You</th></tr>'+open.map(f=>
+  $('fcOpen').innerHTML=open.length?'<div class="tw"><table class="list"><tr><th>Question</th><th>Deadline</th><th>Model</th><th>${ME}</th></tr>'+open.map(f=>
     `<tr><td class="q"><p class="fq">${esc(f.question)}</p><details class="inline"><summary>Criteria and reasoning</summary><p><b>Yes if:</b> ${esc(f.criteria)}</p><p><b>Reasoning:</b> ${esc(f.rationale)}</p><p>ID for my_forecasts.csv: <code>${esc(f.id)}</code></p></details></td><td style="white-space:nowrap">${fmtDay(f.deadline)}</td><td class="pct" style="min-width:110px">${pct(f.probability)}${pbar(f.probability,f.my_probability)}</td><td class="pct">${pct(f.my_probability)}</td></tr>`).join('')+'</table></div>'
     :'<p class="note">The first forecasts are made on the next daily run.</p>';
-  $('fcDone').innerHTML=done.length?'<div class="tw"><table class="list"><tr><th>Question</th><th>Outcome</th><th>Claude</th><th>You</th></tr>'+done.map(f=>
+  $('fcDone').innerHTML=done.length?'<div class="tw"><table class="list"><tr><th>Question</th><th>Outcome</th><th>Model</th><th>${ME}</th></tr>'+done.map(f=>
     `<tr><td class="q">${esc(f.question)}${f.resolution_note?`<div class="sub">${esc(f.resolution_note)}</div>`:''}</td><td><b>${f.status==='unresolvable'?'Unresolved':f.outcome?'Yes':'No'}</b></td><td class="pct">${pct(f.probability)}${f.brier_ai!=null?`<div class="sub">Brier ${f.brier_ai.toFixed(2)}</div>`:''}</td><td class="pct">${pct(f.my_probability)}${f.brier_me!=null?`<div class="sub">Brier ${f.brier_me.toFixed(2)}</div>`:''}</td></tr>`).join('')+'</table></div>'
     :'<p class="note">None yet. Forecasts resolve 2 to 8 weeks after they are made.</p>';
 }
@@ -493,7 +502,7 @@ function energyRender(base,lens,n){
   let e=base.filter(r=>themesOf(r).length);
   if(lens&&lens!=='*')e=e.filter(r=>themesOf(r).includes(lens));
   const share=geoAll.length?Math.round(100*geoAll.filter(r=>themesOf(r).length).length/geoAll.length):0;
-  $('enote').textContent=`Headlines with an energy-security dimension, tagged by Claude on top of their main risk type. ${share}% of geopolitical items in this range have an energy angle.`+(untagged?` ${untagged} older items are still waiting to be tagged.`:'');
+  $('enote').textContent=`Headlines with an energy-security dimension, tagged on top of their main risk type. ${share}% of geopolitical items in this range have an energy angle.`+(untagged?` ${untagged} older items are still waiting to be tagged.`:'');
   // chokepoints
   $('choke').innerHTML=(D.chokepoints||[]).map(c=>{
     const items=e.filter(r=>r.chokepoint===c), mx=Math.max(0,...items.map(r=>r.severity));
@@ -634,7 +643,7 @@ async function globeOpen(){
     G.byName=new Map(G.countries.map(f=>[f.properties.name,f]));
     G.centroid=new Map(G.countries.map(f=>[f.properties.name,d3.geoCentroid(f)]));
     globeBuild(); G.ready=true; globeUpdate(); heroBuild(); drawLocator();
-    $('ghint').textContent='Drag to rotate. Scroll or pinch to zoom. Select a marker for details.';
+    $('ghint').textContent='Drag to rotate. Scroll or pinch to zoom. Select a country for its events.';
   }catch(e){$('ghint').textContent='The globe could not load. Check your connection and refresh the page.';G.loading=false;
     $('heroGlobe').outerHTML='<p class="hero-fallback">The globe needs an internet connection to load.</p>'}
 }
@@ -660,142 +669,204 @@ function globeData(){
   return {all:ev,placed,unplaced};
 }
 
+// ---- heat-map globe, drawn on canvas from a 0.5-degree texture
+const TW=720,TH=360,OCEAN=[133,160,194];
+const HEAT_STOPS=['#fff4ee','#fde0d2','#fcbba1','#fc9272','#fb6a4a','#ef3b2c','#cb181d','#99000d','#5c0009'];
+let HLUT=null;
+function heatLUT(){if(HLUT)return HLUT;const f=d3.interpolateRgbBasis(HEAT_STOPS);HLUT=[];for(let i=0;i<256;i++){const c=d3.rgb(f(i/255));HLUT.push([c.r,c.g,c.b])}return HLUT}
+function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+function buildLandRaster(){
+  // paint each country in its own colour on a flat map, then read back which country each cell belongs to
+  const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d',{willReadFrequently:true});
+  const pth=d3.geoPath(d3.geoEquirectangular().translate([TW/2,TH/2]).scale(TW/(2*Math.PI)),x);
+  G.countries.forEach((f,i)=>{const id=i+1;x.fillStyle=`rgb(${id>>8},${id&255},0)`;x.beginPath();pth(f);x.fill()});
+  const d=x.getImageData(0,0,TW,TH).data;G.landId=new Uint16Array(TW*TH);
+  for(let k=0;k<TW*TH;k++)if(d[k*4+3]>127){const id=(d[k*4]<<8)|d[k*4+1];G.landId[k]=(id>=1&&id<=G.countries.length)?id:65535}
+  // soft value noise gives the map a textured, raster look
+  const rnd=mulberry32(11),GW=TW/8+2,GH=TH/8+2,g=Array.from({length:GW*GH},rnd);G.noise=new Float32Array(TW*TH);
+  for(let y=0;y<TH;y++)for(let xx=0;xx<TW;xx++){const gx=xx/8,gy=y/8,x0=gx|0,y0=gy|0,fx=gx-x0,fy=gy-y0;
+    const v=(g[y0*GW+x0]*(1-fx)+g[y0*GW+x0+1]*fx)*(1-fy)+(g[(y0+1)*GW+x0]*(1-fx)+g[(y0+1)*GW+x0+1]*fx)*fy;
+    G.noise[y*TW+xx]=0.7*v+0.3*rnd()}
+}
+
+function buildHeat(){
+  const heat=new Float32Array(TW*TH),vol=G.mode==='count';
+  G.events.forEach(e=>{const s=e.max_severity||1,sig=1.6+0.55*s,R=Math.ceil(6*sig);
+    const cx=Math.round((e.pt[0]+180)*2),cy=Math.round((90-e.pt[1])*2);
+    for(let dy=-R;dy<=R;dy++){const y=cy+dy;if(y<0||y>=TH)continue;
+      const lat=90-(y+.5)/2,cl=Math.max(.15,Math.cos(lat*Math.PI/180)),dl=lat-e.pt[1],Rx=Math.min(TW/2,Math.ceil(R/cl));
+      for(let dx=-Rx;dx<=Rx;dx++){const x=((cx+dx)%TW+TW)%TW,lon=(x+.5)/2-180,dw=((lon-e.pt[0]+540)%360)-180;
+        const k=Math.exp(-((dw*cl)**2+dl*dl)/(2*sig*sig));if(k<0.01)continue;const i=y*TW+x;
+        if(vol)heat[i]+=k;else{const v=s*k;if(v>heat[i])heat[i]=v}}}});   // severity: the worst event nearby wins, never a sum
+  if(vol){let mx=0;for(const v of heat)if(v>mx)mx=v;const q=Math.max(1,mx*0.6);for(let i=0;i<heat.length;i++)heat[i]=Math.min(5,5*heat[i]/q)}
+  const lut=heatLUT(),tex=new Uint8ClampedArray(TW*TH*3);
+  for(let i=0;i<TW*TH;i++){let c;
+    if(G.landId[i]){const v=Math.max(0,Math.min(1,(heat[i]/5)*(0.86+0.28*G.noise[i])+0.04*(G.noise[i]-0.5)));c=lut[Math.round(v*255)]}
+    else{const n=0.95+0.08*G.noise[i];c=[OCEAN[0]*n,OCEAN[1]*n,OCEAN[2]*n]}
+    tex[i*3]=c[0];tex[i*3+1]=c[1];tex[i*3+2]=c[2]}
+  G.tex=tex;
+}
+
 function globeBuild(){
-  const svg=d3.select('#globe');
-  G.svg=svg;G.proj=d3.geoOrthographic().clipAngle(90).precision(.3);G.path=d3.geoPath(G.proj);
-  svg.append('path').attr('class','ocean');
-  svg.append('path').attr('class','grat').datum(d3.geoGraticule10());
-  G.gLand=svg.append('g');G.gMk=svg.append('g');
-  G.gLand.selectAll('path').data(G.countries).join('path').attr('class','land')
-    .on('mousemove',(ev,f)=>{const c=G.byCountry&&G.byCountry.get(f.properties.name);
-      showTip(ev,`<b>${esc(f.properties.name)}</b><br>${c?`${plural(c.n,'event')}, highest severity ${c.max}`:'No events in this view'}`)})
-    .on('mouseleave',hideTip);
+  const cv=$('globe');G.proj=d3.geoOrthographic().clipAngle(90).precision(.5);G.mode='sev';
+  buildLandRaster();
   const sens=0.25;let last={x:0,y:0,k:1};
   G.zoom=d3.zoom().scaleExtent([1,8]).on('zoom',ev=>{const t=ev.transform;
     if(Math.abs(t.k-last.k)>1e-6)G.k=t.k;
     else if(ev.sourceEvent){G.rot[0]+=(t.x-last.x)*sens/G.k;G.rot[1]=Math.max(-85,Math.min(85,G.rot[1]-(t.y-last.y)*sens/G.k))}
-    last={x:t.x,y:t.y,k:t.k};globeDraw()});
-  svg.call(G.zoom).on('dblclick.zoom',null);
-  $('gIn').onclick=()=>svg.transition().duration(250).call(G.zoom.scaleBy,1.6);
-  $('gOut').onclick=()=>svg.transition().duration(250).call(G.zoom.scaleBy,1/1.6);
-  $('gReset').onclick=()=>{G.sel=null;svg.call(G.zoom.transform,d3.zoomIdentity);last={x:0,y:0,k:1};G.k=1;flyTo(G.home);globeSide()};
+    last={x:t.x,y:t.y,k:t.k};globeDraw(false)});
+  d3.select(cv).call(G.zoom).on('dblclick.zoom',null);
+  cv.addEventListener('mousemove',ev=>{const f=countryAt(ev);
+    if(f){const c=G.byCountry.get(f.properties.name);showTip(ev,`<b>${esc(f.properties.name)}</b><br>${c?`${plural(c.n,'event')}, highest severity ${c.max}`:'No events in this view'}`)}else hideTip();
+    if(f!==G.hoverC){G.hoverC=f;globeDraw(true)}});
+  cv.addEventListener('mouseleave',()=>{hideTip();if(G.hoverC){G.hoverC=null;globeDraw(true)}});
+  cv.addEventListener('click',ev=>{const f=countryAt(ev);G.sel=null;G.selCountry=f?f.properties.name:null;globeDraw(true);globeSide()});
+  $('gIn').onclick=()=>d3.select(cv).transition().duration(250).call(G.zoom.scaleBy,1.6);
+  $('gOut').onclick=()=>d3.select(cv).transition().duration(250).call(G.zoom.scaleBy,1/1.6);
+  $('gReset').onclick=()=>{G.sel=null;G.selCountry=null;d3.select(cv).call(G.zoom.transform,d3.zoomIdentity);last={x:0,y:0,k:1};G.k=1;flyTo(G.home);globeSide()};
   document.querySelectorAll('#gSev button').forEach(b=>b.onclick=()=>{G.minSev=+b.dataset.v;document.querySelectorAll('#gSev button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));globeUpdate()});
-  $('gShade').onchange=()=>{G.shade=$('gShade').value;globeUpdate()};
-  $('gLegend').innerHTML=[1,2,3,4,5].map(s=>`<div><svg width="30" height="30" aria-hidden="true"><circle cx="15" cy="15" r="${SR[s]}" fill="${sevC(s)}" stroke="var(--surface)" stroke-width="1.5"/></svg>${s}</div>`).join('')
-    +`<div><svg width="30" height="30" aria-hidden="true"><circle cx="15" cy="15" r="7" fill="${sevC(3)}" stroke="var(--surface)" stroke-width="1.5"/><circle cx="15" cy="15" r="11" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg>Escalating</div>`;
-  window.addEventListener('resize',()=>globeDraw());
+  $('gMode').onchange=()=>{G.mode=$('gMode').value;globeUpdate()};
+  window.addEventListener('resize',()=>globeDraw(true));
+}
+
+function countryAt(ev){
+  const cv=$('globe'),r=cv.getBoundingClientRect(),k=cv.width/r.width;
+  const p=G.proj.invert([(ev.clientX-r.left)*k,(ev.clientY-r.top)*k]);
+  if(!p||d3.geoDistance(p,[-G.rot[0],-G.rot[1]])>Math.PI/2)return null;
+  const id=G.landId[Math.min(TH-1,Math.floor((90-p[1])*2))*TW+Math.min(TW-1,Math.floor((p[0]+180)*2))];
+  return id&&id!==65535?G.countries[id-1]:null;
 }
 
 function globeUpdate(){
   const {all,placed,unplaced}=globeData();
-  G.events=placed.filter(e=>e.max_severity>=G.minSev).sort((a,b)=>a.max_severity-b.max_severity);
+  G.events=placed.filter(e=>e.max_severity>=G.minSev);
   G.byCountry=new Map();
-  placed.forEach(e=>{const n=mapName(e.country);if(!G.byName.has(n))return;const c=G.byCountry.get(n)||{n:0,max:0};c.n++;c.max=Math.max(c.max,e.max_severity);G.byCountry.set(n,c)});
-  const maxN=Math.max(1,...[...G.byCountry.values()].map(c=>c.n));
-  G.fill=f=>{const c=G.byCountry.get(f.properties.name);if(!c||!G.shade)return 'var(--land)';
-    return G.shade==='sev'?`color-mix(in srgb, ${sevC(c.max)} ${SHADE[c.max]}%, var(--land))`:`var(--q${Math.min(7,1+Math.floor(6*c.n/maxN))})`};
-  $('gShLeg').innerHTML=G.shade==='sev'?'Lower '+[1,2,3,4,5].map(s=>`<span style="background:color-mix(in srgb, ${sevC(s)} ${SHADE[s]}%, var(--land))"></span>`).join('')+' Higher'
-    :G.shade==='count'?'Fewer '+[1,2,3,4,5,6,7].map(i=>`<span style="background:var(--q${i})"></span>`).join('')+' More':'';
+  G.events.forEach(e=>{const n=mapName(e.country);if(!G.byName.has(n))return;const c=G.byCountry.get(n)||{n:0,max:0};c.n++;c.max=Math.max(c.max,e.max_severity);G.byCountry.set(n,c)});
+  buildHeat();
+  const lut=heatLUT();
+  $('gLeg').innerHTML=`<div class="bar">${[0,1,2,3,4,5].map(v=>{const c=lut[Math.round(Math.min(1,(v+0.5)/5.5)*255)];return `<span style="background:rgb(${c})"></span>`}).join('')}</div>`
+    +(G.mode==='sev'?'<div class="ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>':'<div class="ticks"><span>Fewer events</span><span>More</span></div>');
   const approx=placed.filter(e=>!e.exact).length;
-  $('gNote').textContent=`${plural(all.length,'event')} in this view, ${G.events.length} shown at this severity.`+(approx?` ${approx} without a precise location are placed at the centre of their country.`:'')+(unplaced.length?` ${unplaced.length} global or multi-country ${unplaced.length==1?'event has':'events have'} no single location and ${unplaced.length==1?'is':'are'} not shown.`:'');
-  if(!G.home){ // start facing the most severe part of the world
-    const w=placed.filter(e=>e.max_severity>=4);const pts=(w.length?w:placed);
+  $('gNote').textContent=`${plural(all.length,'event')} in this view, ${G.events.length} at this severity. `+(G.mode==='sev'?'Each area takes the severity of the most serious event near it.':'Volume view: areas with more events glow hotter, whatever their severity.')+(approx?` ${approx} events without a precise location are placed at the centre of their country.`:'')+(unplaced.length?` ${unplaced.length} with no single location ${unplaced.length==1?'is':'are'} not shown.`:'');
+  if(!G.home){const w=placed.filter(e=>e.max_severity>=4),pts=w.length?w:placed;
     if(pts.length){let x=0,y=0,z=0;pts.forEach(e=>{const l=e.pt[0]*Math.PI/180,p=e.pt[1]*Math.PI/180;x+=Math.cos(p)*Math.cos(l);y+=Math.cos(p)*Math.sin(l);z+=Math.sin(p)});
-      G.home=[-Math.atan2(y,x)*180/Math.PI,-Math.max(-60,Math.min(60,Math.atan2(z,Math.hypot(x,y))*180/Math.PI))];}
-    else G.home=[-20,-20];
-    G.rot=[...G.home];
-  }
+      G.home=[-Math.atan2(y,x)*180/Math.PI,-Math.max(-60,Math.min(60,Math.atan2(z,Math.hypot(x,y))*180/Math.PI))]}else G.home=[-20,-20];
+    G.rot=[...G.home]}
   if(G.sel&&!G.events.find(e=>e.id===G.sel))G.sel=null;
-  globeDraw();globeSide();
+  globeDraw(true);globeSide();
 }
 
-function globeDraw(){
-  const box=$('globe').parentNode.getBoundingClientRect(),w=Math.max(280,box.width),h=Math.min(w,640);
-  G.svg.attr('viewBox',`0 0 ${w} ${h}`);
-  G.proj.translate([w/2,h/2]).scale((Math.min(w,h)/2-6)*G.k).rotate(G.rot);
-  G.svg.select('.ocean').datum({type:'Sphere'}).attr('d',G.path);G.svg.select('.grat').attr('d',G.path);
-  G.gLand.selectAll('path').attr('d',G.path).attr('fill',G.fill);
-  const c=[-G.rot[0],-G.rot[1]];
-  const vis=G.events.filter(e=>d3.geoDistance(e.pt,c)<Math.PI/2-0.02);
-  const r=e=>SR[e.max_severity||1]*Math.min(1.6,Math.sqrt(G.k));
-  G.gMk.selectAll('g.m').data(vis,e=>e.id).join(en=>{const g=en.append('g').attr('class','m');
-      g.append('circle').attr('class','mk');g.append('circle').attr('class','ring');g.append('circle').attr('class','sel');
-      g.on('mousemove',(ev,e)=>showTip(ev,`<b>${esc(e.name)}</b><br>${esc(e.place||e.country)}<br>Severity ${e.max_severity}, ${e.status.toLowerCase()}, ${plural(e.reports,'report')}`))
-       .on('mouseleave',hideTip).on('click',(ev,e)=>{ev.stopPropagation();G.sel=e.id;globeDraw();globeSide()});return g})
-    .each(function(e){const [x,y]=G.proj(e.pt),g=d3.select(this);
-      g.select('.mk').attr('cx',x).attr('cy',y).attr('r',r(e)).attr('fill',sevC(e.max_severity));
-      g.select('.ring').attr('cx',x).attr('cy',y).attr('r',r(e)+3).style('display',e.status==='Escalating'?null:'none');
-      g.select('.sel').attr('cx',x).attr('cy',y).attr('r',r(e)+6).style('display',e.id===G.sel?null:'none')})
-    .order();
+function globeDraw(full){
+  const cv=$('globe');if(!cv||!G.tex)return;
+  const box=cv.parentNode.getBoundingClientRect(),w=Math.max(280,box.width),h=Math.min(w,640),dpr=Math.min(1.5,devicePixelRatio||1);
+  const W=Math.round(w*dpr),Hh=Math.round(h*dpr);
+  if(cv.width!==W||cv.height!==Hh){cv.width=W;cv.height=Hh;cv.style.width=w+'px';cv.style.height=h+'px';G.img=null}
+  const ctx=cv.getContext('2d'),R=(Math.min(W,Hh)/2-6*dpr)*G.k,cx=W/2,cy=Hh/2;
+  G.proj.translate([cx,cy]).scale(R).rotate(G.rot);
+  if(!G.img)G.img=ctx.createImageData(W,Hh);
+  const data=G.img.data;data.fill(0);
+  const lc=-G.rot[0]*Math.PI/180,pc=-G.rot[1]*Math.PI/180,sp=Math.sin(pc),cp=Math.cos(pc),D2R=180/Math.PI,tex=G.tex,step=full?1:3;
+  const y0=Math.max(0,Math.floor(cy-R)),y1=Math.min(Hh,Math.ceil(cy+R)),x0=Math.max(0,Math.floor(cx-R)),x1=Math.min(W,Math.ceil(cx+R));
+  for(let py=y0;py<y1;py+=step){const y=(cy-py)/R;
+    for(let px=x0;px<x1;px+=step){const x=(px-cx)/R,r2=x*x+y*y;if(r2>1)continue;const z=Math.sqrt(1-r2);
+      const phi=Math.asin(y*cp+z*sp),lam=lc+Math.atan2(x,z*cp-y*sp);                   // inverse orthographic projection
+      let u=Math.floor(((lam*D2R+540)%360)*2),v=Math.floor((90-phi*D2R)*2);if(u>=TW)u=TW-1;if(v>=TH)v=TH-1;if(u<0)u=0;if(v<0)v=0;
+      const ti=(v*TW+u)*3,sh=0.7+0.3*z,r=tex[ti]*sh,g=tex[ti+1]*sh,b=tex[ti+2]*sh;
+      for(let by=0;by<step&&py+by<y1;by++)for(let bx=0;bx<step&&px+bx<x1;bx++){const o=((py+by)*W+px+bx)*4;data[o]=r;data[o+1]=g;data[o+2]=b;data[o+3]=255}}}
+  ctx.putImageData(G.img,0,0);
+  const path=d3.geoPath(G.proj,ctx);
+  ctx.lineWidth=0.6*dpr;ctx.strokeStyle='rgba(70,30,30,.4)';ctx.beginPath();G.countries.forEach(f=>path(f));ctx.stroke();
+  ctx.lineWidth=1.8*dpr;ctx.strokeStyle='#ffe14a';ctx.beginPath();G.countries.forEach(f=>{const c=G.byCountry.get(f.properties.name);if(c&&c.max>=5)path(f)});ctx.stroke();
+  const hl=G.hoverC||(G.selCountry&&G.byName.get(G.selCountry));
+  if(hl){ctx.lineWidth=2.2*dpr;ctx.strokeStyle='#ffffff';ctx.beginPath();path(hl);ctx.stroke()}
+  ctx.lineWidth=dpr;ctx.strokeStyle='rgba(255,255,255,.3)';ctx.beginPath();path({type:'Sphere'});ctx.stroke();
+  const e=G.sel&&G.events.find(x=>x.id===G.sel);
+  if(e&&d3.geoDistance(e.pt,[-G.rot[0],-G.rot[1]])<Math.PI/2){const [x,y]=G.proj(e.pt);
+    ctx.beginPath();ctx.arc(x,y,11*dpr,0,7);ctx.strokeStyle='#ffe14a';ctx.lineWidth=1.6*dpr;ctx.stroke();
+    ctx.beginPath();ctx.arc(x,y,4.5*dpr,0,7);ctx.fillStyle='#ffe14a';ctx.fill();ctx.strokeStyle='#0e1631';ctx.lineWidth=1.5*dpr;ctx.stroke()}
+  if(!full){clearTimeout(G.fullT);G.fullT=setTimeout(()=>globeDraw(true),140)}
 }
 
 function flyTo(pt){
-  const from=[...G.rot],to=pt.length===2&&typeof pt[0]==='number'&&pt!==G.home?[-pt[0],-pt[1]]:pt;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){G.rot=to;globeDraw();return}
+  const from=[...G.rot],to=pt===G.home?pt:[-pt[0],-pt[1]];
+  if(reduceMotion){G.rot=to;globeDraw(true);return}
   const i=d3.interpolate(from,to);
-  d3.transition().duration(700).tween('rotate',()=>t=>{G.rot=i(t);globeDraw()});
+  d3.transition().duration(700).tween('rotate',()=>t=>{G.rot=i(t);globeDraw(t>=1)});
 }
 
 function globeSide(){
+  const item=e=>`<li><button data-id="${esc(e.id)}"><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="${Math.min(10,SR[e.max_severity])}" fill="${HEXSEV[e.max_severity||1]}"/></svg><span><span class="t">${esc(e.name)}</span><br><span class="d">${esc(e.place||e.country)}, severity ${e.max_severity}</span></span></button></li>`;
+  const bind=()=>$('gSide').querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{const ev=G.events.find(x=>x.id===b.dataset.id);G.sel=ev.id;flyTo(ev.pt);globeSide()});
   const e=G.sel&&G.events.find(x=>x.id===G.sel);
   if(e){
     $('gSide').innerHTML=`<div class="gdetail"><div class="lead-meta">${stPill(e.status)}<span>Severity ${e.max_severity} of 5</span></div><h4>${esc(e.name)}</h4>
       <div class="sub">${esc(e.place||e.country)}. ${plural(e.reports,'report')} from ${plural(e.sources,'outlet')} since ${fmtDay(e.first_seen)}.</div>
       <ul>${e.headlines.slice(0,4).map(h=>`<li>${h.link?`<a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.title)}</a>`:esc(h.title)} <span class="sub" style="display:inline">${esc(h.source)}, ${fmtDay(h.day)}</span></li>`).join('')}</ul>
-      <button class="more" id="gBack">Back to the most severe events</button></div>`;
-    $('gBack').onclick=()=>{G.sel=null;globeDraw();globeSide()};return;
+      <button class="more" id="gBack">Back</button></div>`;
+    $('gBack').onclick=()=>{G.sel=null;globeDraw(true);globeSide()};return;
   }
-  const top=[...G.events].sort((a,b)=>b.max_severity-a.max_severity||(b.last_seen>a.last_seen?1:-1)||b.reports-a.reports).slice(0,8);
-  $('gSide').innerHTML=`<h3>Most severe in this view</h3>`+(top.length?`<ul class="glist">${top.map(e=>`<li><button data-id="${esc(e.id)}"><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="${Math.min(10,SR[e.max_severity])}" fill="${sevC(e.max_severity)}"/></svg><span><span class="t">${esc(e.name)}</span><br><span class="d">${esc(e.place||e.country)}, severity ${e.max_severity}</span></span></button></li>`).join('')}</ul>`
-    :'<p class="note">No events match these filters.</p>');
-  $('gSide').querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{const ev=G.events.find(x=>x.id===b.dataset.id);G.sel=ev.id;flyTo(ev.pt);globeSide()});
+  const byS=(a,b)=>b.max_severity-a.max_severity||(b.last_seen>a.last_seen?1:-1)||b.reports-a.reports;
+  if(G.selCountry){
+    const list=G.events.filter(x=>mapName(x.country)===G.selCountry).sort(byS);
+    $('gSide').innerHTML=`<h3>${esc(G.selCountry)}</h3>`+(list.length?`<ul class="glist">${list.slice(0,10).map(item).join('')}</ul>`:'<p class="note">No events here in this view.</p>')+'<button class="more" id="gBack">Back to the most severe events</button>';
+    $('gBack').onclick=()=>{G.selCountry=null;globeDraw(true);globeSide()};bind();return;
+  }
+  const top=[...G.events].sort(byS).slice(0,8);
+  $('gSide').innerHTML=`<h3>Most severe in this view</h3>`+(top.length?`<ul class="glist">${top.map(item).join('')}</ul>`:'<p class="note">No events match these filters.</p>');
+  bind();
 }
 
-// ---------------------------------------------------------------- hero globe
-const HC=['#000','#7a4c3c','#b05c3c','#e8763f','#ff9d5e','#ffd6ae'];   // severity on the night globe: brighter = more severe
+// ---------------------------------------------------------------- hero globe: city lights at night
 const H={};
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HEXSEV=['#000','#f2c9a8','#eea06f','#e06d3f','#c0441f','#8c1d0b'];
 function heroBuild(){
-  const svg=d3.select('#heroGlobe'),S=1000;
-  svg.attr('viewBox',`0 0 ${S} ${S}`);
-  H.proj=d3.geoOrthographic().translate([S/2,S/2]).scale(S/2-40).clipAngle(90).precision(.4);H.path=d3.geoPath(H.proj);
-  const defs=svg.append('defs');
-  const g=defs.append('radialGradient').attr('id','atmo');
-  g.append('stop').attr('offset','62%').attr('stop-color','#3d6ea8').attr('stop-opacity',.35);
-  g.append('stop').attr('offset','100%').attr('stop-color','#3d6ea8').attr('stop-opacity',0);
-  defs.append('filter').attr('id','glow').attr('x','-200%').attr('y','-200%').attr('width','500%').attr('height','500%')
-    .append('feGaussianBlur').attr('stdDeviation',7);
-  svg.append('circle').attr('cx',S/2).attr('cy',S/2).attr('r',S/2).attr('fill','url(#atmo)');
-  H.sphere=svg.append('path').datum({type:'Sphere'}).attr('fill','#0f2238').attr('stroke','#2b4a70').attr('stroke-width',1.2);
-  H.grat=svg.append('path').datum(d3.geoGraticule10()).attr('fill','none').attr('stroke','#1b3352').attr('stroke-width',.8);
-  H.land=svg.append('g').selectAll('path').data(G.countries).join('path').attr('fill','#1d3657').attr('stroke','#2f507a').attr('stroke-width',.7);
-  H.glow=svg.append('g').attr('filter','url(#glow)');H.dots=svg.append('g');
-  const ev=(D.events||[]).filter(e=>e.status!=='Quiet').map(e=>({...e,pp:eventPoint(e)})).filter(e=>e.pp).sort((a,b)=>a.max_severity-b.max_severity);
-  H.ev=ev;
+  H.cv=$('heroGlobe');H.ctx=H.cv.getContext('2d');
+  H.proj=d3.geoOrthographic().clipAngle(90).precision(.7);H.path=d3.geoPath(H.proj,H.ctx);H.grat=d3.geoGraticule10();
+  const sp=document.createElement('canvas');sp.width=sp.height=64;const sx=sp.getContext('2d'),gr=sx.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,'rgba(255,248,214,1)');gr.addColorStop(.12,'rgba(255,224,140,.95)');gr.addColorStop(.35,'rgba(255,184,80,.35)');gr.addColorStop(1,'rgba(255,150,50,0)');
+  sx.fillStyle=gr;sx.fillRect(0,0,64,64);H.sprite=sp;
+  const ev=(D.events||[]).filter(e=>e.status!=='Quiet').map(e=>({...e,pp:eventPoint(e)})).filter(e=>e.pp);
+  // each event becomes a small cluster of lights, like a town seen from orbit: more severe means more, brighter lights
+  const rnd=mulberry32(7);H.lights=[];
+  ev.forEach(e=>{const s=e.max_severity||1,n=1+s*2,spread=0.2+s*0.1,cl=Math.max(.3,Math.cos(e.pp.pt[1]*Math.PI/180));
+    for(let i=0;i<n;i++){const a=rnd()*6.283,r=i?Math.sqrt(-2*Math.log(rnd()+1e-6))*spread*0.6:0;
+      H.lights.push({pt:[e.pp.pt[0]+r*Math.cos(a)/cl,e.pp.pt[1]+r*Math.sin(a)],size:(i?0.45+rnd()*0.45:1)*(0.5+s*0.3),
+        bright:(i?0.4+rnd()*0.4:1)*(0.3+s*0.14),ph:rnd()*6.283,sp:0.6+rnd()*2.4})}});
   const L=[...ev].sort((a,b)=>evScore(b)-evScore(a))[0];
   H.target=L?L.pp.pt:[30,25];H.lead=L;
   if(L)$('heroCap').innerHTML=`<div class="k">The globe has turned to today's most serious development</div><h2>${esc(L.name)}</h2><p>${esc(L.place||L.country)}. Severity ${L.recent_severity||L.max_severity} out of 5, ${plural(L.recent_reports,'report')} in the last three days.</p><a href="#overview">Read today's assessment</a>`;
-  H.t0=performance.now();
-  heroDraw();
-  addEventListener('scroll',heroTick,{passive:true});addEventListener('resize',heroTick);
+  H.t0=performance.now();heroSize();heroDraw();
+  addEventListener('scroll',heroTick,{passive:true});addEventListener('resize',()=>{heroSize();heroDraw()});
   if(!reduceMotion)(function spin(){if(scrollY<innerHeight*2.2)heroDraw();requestAnimationFrame(spin)})();
+}
+function heroSize(){
+  const box=H.cv.parentNode.getBoundingClientRect(),css=innerWidth<=700?Math.round(innerWidth*1.5):Math.max(220,Math.floor(Math.min(box.width,box.height)));
+  const dpr=Math.min(2,devicePixelRatio||1);H.cv.style.width=H.cv.style.height=css+'px';H.cv.width=H.cv.height=Math.round(css*dpr);H.S=H.cv.width;
 }
 let heroQueued=false;
 function heroTick(){if(!heroQueued){heroQueued=true;requestAnimationFrame(()=>{heroQueued=false;heroDraw()})}}
 function heroProgress(){const el=$('hero');return Math.max(0,Math.min(1,scrollY/Math.max(1,el.offsetHeight-innerHeight)))}
 function heroDraw(){
   if(!H.proj)return;
-  const p=heroProgress(), e=p*p*(3-2*p);                                     // smooth ease
-  const drift=reduceMotion?0:((performance.now()-H.t0)/1000*4)*(1-e);       // slow idle turn that fades out as you scroll
-  const lam=-H.target[0]+(1-e)*200+drift, phi=-H.target[1]*e*0.85+(1-e)*-12;
-  H.proj.rotate([lam,phi]);
-  H.sphere.attr('d',H.path);H.grat.attr('d',H.path);H.land.attr('d',H.path);
-  const c=[-lam,-phi], vis=H.ev.filter(x=>d3.geoDistance(x.pp.pt,c)<Math.PI/2-0.03);
-  const R=x=>SR[x.max_severity||1]*1.9;
-  H.dots.selectAll('circle').data(vis,x=>x.id).join('circle').attr('cx',x=>H.proj(x.pp.pt)[0]).attr('cy',x=>H.proj(x.pp.pt)[1])
-    .attr('r',R).attr('fill',x=>HC[x.max_severity||1]).attr('stroke','#0a1422').attr('stroke-width',1.5);
-  H.glow.selectAll('circle').data(vis.filter(x=>x.max_severity>=4),x=>x.id).join('circle').attr('cx',x=>H.proj(x.pp.pt)[0]).attr('cy',x=>H.proj(x.pp.pt)[1])
-    .attr('r',x=>R(x)*1.8).attr('fill',x=>HC[x.max_severity]).attr('opacity',.55);
+  const p=heroProgress(),e=p*p*(3-2*p);
+  const drift=reduceMotion?0:((performance.now()-H.t0)/1000*4)*(1-e);      // slow idle turn that fades out as you scroll
+  const lam=-H.target[0]+(1-e)*200+drift,phi=-H.target[1]*e*0.85+(1-e)*-12;
+  const S=H.S,c=H.ctx,R=S/2*0.9,m=S/2;H.proj.translate([m,m]).scale(R).rotate([lam,phi]);
+  c.clearRect(0,0,S,S);
+  const at=c.createRadialGradient(m,m,R*0.92,m,m,R*1.1);at.addColorStop(0,'rgba(80,135,210,.38)');at.addColorStop(1,'rgba(80,135,210,0)');
+  c.fillStyle=at;c.beginPath();c.arc(m,m,R*1.1,0,7);c.fill();
+  c.beginPath();H.path({type:'Sphere'});c.fillStyle='#08162a';c.fill();
+  c.beginPath();H.path(H.grat);c.strokeStyle='rgba(70,110,160,.14)';c.lineWidth=S/1500;c.stroke();
+  c.beginPath();G.countries.forEach(f=>H.path(f));c.fillStyle='#0f2139';c.fill();c.strokeStyle='rgba(80,120,170,.32)';c.lineWidth=S/1800;c.stroke();
+  const lim=c.createRadialGradient(m-R*.3,m-R*.35,R*.15,m,m,R);lim.addColorStop(0,'rgba(0,0,0,0)');lim.addColorStop(1,'rgba(0,2,12,.55)');
+  c.fillStyle=lim;c.beginPath();c.arc(m,m,R,0,7);c.fill();
+  const t=performance.now()/1000,ctr=[-lam,-phi],u=S/1000;c.globalCompositeOperation='lighter';
+  for(const L of H.lights){const d=d3.geoDistance(L.pt,ctr);if(d>Math.PI/2-0.01)continue;
+    const edge=Math.min(1,(Math.PI/2-d)*3),tw=reduceMotion?1:0.62+0.38*Math.sin(t*L.sp+L.ph),[x,y]=H.proj(L.pt),r=L.size*11*u*(0.55+0.45*edge);
+    c.globalAlpha=Math.min(1,L.bright*tw*edge);c.drawImage(H.sprite,x-r,y-r,r*2,r*2)}
+  c.globalAlpha=1;c.globalCompositeOperation='source-over';
   $('heroText').style.transform=`translateY(${-e*30}px)`;$('heroText').style.opacity=String(1-e*0.12);
   document.querySelector('.hero-cue').style.opacity=p>0.04?'0':'1';
   $('heroCap').classList.toggle('on',p>0.78&&!!H.lead);

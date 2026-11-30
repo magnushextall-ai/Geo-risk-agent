@@ -29,13 +29,13 @@ Tracking the past is easy; the test of an analytical tool is whether it can anti
 
 ## Design
 
-The page opens on a full-screen night globe showing every live event, coloured and sized by severity. As you scroll, the globe turns to settle on the day's most severe development, which is then named in a caption. A side menu (a "Sections" button on phones) links to each part of the page and holds the filters. Everything else is built to be scanned: a lead story with a locator globe, probability bars on forecasts, and long headline lists folded away until needed.
+The page opens on a full-screen night globe where every live event appears as a cluster of city lights, brighter and denser where it is more severe. As you scroll, the globe turns to settle on the day's most severe development, which is then named in a caption. A side menu (a "Sections" button on phones) links to each part of the page and holds the filters. Everything else is built to be scanned: a lead story with a locator globe, probability bars on forecasts, and long headline lists folded away until needed.
 
 ## Globe
 
-An interactive globe (drag to rotate, scroll or pinch to zoom) shows every event from the last 14 days at the place it is happening. Claude gives each event a specific location (a city, sea area or chokepoint) and coordinates; events not yet located are placed at their country's centre.
+An interactive heat-map globe (drag to rotate, scroll or pinch to zoom) shows where serious events are concentrated over the last 14 days. Claude gives each event a specific location (a city, sea area or chokepoint) and coordinates; events not yet located are placed at their country's centre.
 
-The design guards against a common distortion: on most news maps, the places with the most coverage look the most dangerous. Here each *event* gets one marker however many times it was reported, and marker size and colour encode **severity**, not volume. Countries can be shaded by their highest-severity event (default) or by number of events, so the difference between "most reported" and "most serious" can be seen directly. Filters show only events of severity 3+, 4+ or 5, and escalating events are ringed. Built with D3 (orthographic projection) and Natural Earth boundaries from `world-atlas`.
+The design guards against a common distortion: on most news maps, the places with the most coverage look the most dangerous. Here each point on land takes the severity of the **most serious event near it**, never a sum, so a cluster of minor stories cannot outweigh one grave event. A toggle switches to a volume view so the difference between "most reported" and "most serious" can be seen directly. Countries with a severity-5 event are outlined in yellow; selecting a country lists its events. The globe is rendered on canvas from a 0.5° texture (inverse orthographic projection per pixel) using D3 and Natural Earth boundaries from `world-atlas`.
 
 ## Energy security lens
 
