@@ -61,7 +61,7 @@ def build():
 TEMPLATE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Geopolitical Risk Monitor</title>
+<title>Geopolitical Risk Tracker</title>
 <meta name="description" content="A daily, AI-assisted assessment of geopolitical risk from international news and GDELT conflict data.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -84,20 +84,6 @@ body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)
 a{color:inherit;text-decoration-color:var(--axis);text-underline-offset:2px}a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:2px solid var(--s1);outline-offset:2px;border-radius:3px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-/* masthead */
-.mast{padding:32px 0 18px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
-.mast h1{font:600 32px/1.1 var(--serif);letter-spacing:-.01em;margin:0}
-.mast .when{color:var(--ink2);margin:6px 0 0;font-size:14px}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-select{max-width:220px;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:6px 8px}
-/* tabs */
-.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
-.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.tab{font:500 15px var(--sans);color:var(--ink2);background:none;border:0;border-bottom:2px solid transparent;padding:12px 10px 10px;cursor:pointer;white-space:nowrap}
-.tab:hover{color:var(--ink)}.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
-.tab .n{font-size:12px;color:var(--muted);margin-left:4px;font-variant-numeric:tabular-nums}
-main.wrap{padding-top:24px;padding-bottom:48px}
-.panel[hidden]{display:none}
 /* blocks */
 .block{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px 22px;margin-bottom:16px}
 .block>h2,.sec-h{font:600 20px/1.25 var(--serif);margin:0 0 4px}
@@ -218,43 +204,119 @@ code{font-size:12px;background:var(--grid);padding:1px 4px;border-radius:4px}
 .shleg span{width:18px;height:10px;border-radius:2px;display:inline-block}
 footer{color:var(--muted);font-size:13px;padding:8px 0 40px;border-top:1px solid var(--rule)}
 footer p{margin:10px 0 0;max-width:80ch}
-@media (prefers-reduced-motion:no-preference){.panel{animation:show .18s ease-out}@keyframes show{from{opacity:.4}to{opacity:1}}}
+/* filters */
+select{max-width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:6px 8px}
+/* ---------- hero */
+.hero{position:relative;height:210vh;background:#0a1422;color:#eef3fa}
+.hero-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.hero-text{text-align:center;padding:clamp(28px,6vh,64px) 16px 0;z-index:2;will-change:transform,opacity}
+.hero-title{font:600 clamp(40px,7.4vw,104px)/0.98 var(--serif);letter-spacing:-.025em;margin:0}
+.hero-sub{font-size:clamp(14px,1.4vw,17px);color:#9fb2ca;margin:16px auto 0;max-width:60ch}
+.hero-globe{position:relative;flex:1;width:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+#heroGlobe{display:block;width:auto;height:100%;max-width:100%;overflow:visible}
+.hero-cap{position:absolute;right:max(16px,6vw);bottom:12vh;max-width:330px;background:rgba(10,20,34,.82);border:1px solid #2a4363;border-radius:10px;padding:16px 18px;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s;backdrop-filter:blur(6px)}
+.hero-cap.on{opacity:1;transform:none}
+.hero-cap .k{color:#9fb2ca;font-size:13px}
+.hero-cap h2{font:600 22px/1.2 var(--serif);margin:6px 0 6px;color:#fff}
+.hero-cap p{margin:0;color:#c9d5e4;font-size:14px}
+.hero-cap a{display:inline-block;margin-top:10px;color:#ffb98c;font-weight:500;font-size:14px}
+.hero-cue{transition:opacity .3s;position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#9fb2ca;font-size:13px;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero-cue::after{content:"";width:1px;height:28px;background:linear-gradient(#9fb2ca,transparent)}
+.hero-fallback{color:#9fb2ca;font-size:14px}
+@media (max-width:700px){.hero-cap{left:16px;right:16px;bottom:9vh;max-width:none}
+  #heroGlobe{width:150vw;height:auto;max-width:none;flex:none}.hero-globe{align-items:flex-start;padding-top:2vh}}
+/* ---------- side menu */
+.side{position:fixed;top:0;left:0;bottom:0;width:236px;z-index:20;background:var(--surface);border-right:1px solid var(--rule);
+  padding:22px 18px;display:flex;flex-direction:column;gap:22px;transform:translateX(-100%);transition:transform .35s ease;overflow-y:auto}
+.side.show{transform:none}
+.side-brand{font:600 19px/1.15 var(--serif);text-decoration:none;color:var(--ink)}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav a{display:flex;justify-content:space-between;align-items:baseline;text-decoration:none;color:var(--ink2);font-size:15px;padding:8px 10px;border-radius:6px;border-left:3px solid transparent}
+.side nav a:hover{background:var(--hover);color:var(--ink)}
+.side nav a.on{color:var(--ink);font-weight:600;background:var(--hover);border-left-color:var(--s1)}
+.side nav .n{font-size:12px;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.side-filters{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--rule);padding-top:18px}
+.side-filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.side-upd{margin-top:auto;font-size:12px;color:var(--muted)}
+.menu-btn{display:none;position:fixed;left:16px;bottom:16px;z-index:21;font:600 14px var(--sans);background:var(--ink);color:var(--surface);border:0;border-radius:999px;padding:11px 18px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+.scrim{display:none}
+@media (min-width:1100px){.layout{margin-left:236px}}
+@media (max-width:1099px){
+  .side{box-shadow:0 0 40px rgba(0,0,0,.25)}
+  .side.show{transform:translateX(-100%)}.side.open{transform:none}
+  .menu-btn.show{display:block}
+  .scrim.on{display:block;position:fixed;inset:0;background:rgba(10,20,34,.4);z-index:19}}
+/* ---------- sections */
+.layout{min-height:100vh}
+.content{max-width:1080px;margin:0 auto;padding:40px 16px 0}
+@media (min-width:1100px){.content{padding:48px 40px 0}}
+.sec{padding:16px 0 56px;scroll-margin-top:16px}
+.sec-head{margin:0 0 22px;max-width:70ch}
+.sec-head h2{font:600 clamp(28px,3.2vw,38px)/1.1 var(--serif);letter-spacing:-.015em;margin:0 0 8px}
+.sec-head p{margin:0;color:var(--ink2);font-size:16px}
+.sec+.sec{border-top:1px solid var(--rule);padding-top:48px}
+/* ---------- extra graphics */
+.lead-top{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+.locator{width:132px;height:132px;flex:none}
+@media (max-width:560px){.locator{width:96px;height:96px}}
+.locator .o{fill:var(--ocean)}.locator .l{fill:var(--land);stroke:var(--landline);stroke-width:.5}
+.pbar{position:relative;height:8px;border-radius:4px;background:var(--grid);margin-top:8px;min-width:90px}
+.pbar .f{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--s1)}
+.pbar .me{position:absolute;top:-4px;width:3px;height:16px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
+.pkey{display:flex;gap:16px;color:var(--muted);font-size:12px;margin:0 0 10px}
+.pkey i{display:inline-block;vertical-align:middle;margin-right:6px}
+@media (prefers-reduced-motion:reduce){.side,.hero-cap{transition:none}}
 </style></head><body>
-<div class="wrap"><header class="mast"><div><h1>Geopolitical Risk Monitor</h1><p class="when" id="when"></p></div>
-<div class="filters"><select id="fRange" aria-label="Date range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="9999">All time</option></select>
-<select id="fRegion" aria-label="Region"><option value="">All regions</option></select>
-<select id="fLens" aria-label="Lens"><option value="">All risks</option><option value="*">Energy security</option></select></div></header></div>
-<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
-<button class="tab" role="tab" data-tab="overview">Overview</button>
-<button class="tab" role="tab" data-tab="events">Events<span class="n" id="nEvents"></span></button>
-<button class="tab" role="tab" data-tab="forecasts">Forecasts<span class="n" id="nFc"></span></button>
-<button class="tab" role="tab" data-tab="energy">Energy</button>
-<button class="tab" role="tab" data-tab="breakdown">Breakdown</button>
-<button class="tab" role="tab" data-tab="globe">Globe</button>
-</div></nav>
-<main class="wrap">
+<header class="hero" id="hero">
+<div class="hero-pin">
+<div class="hero-text" id="heroText"><h1 class="hero-title">Geopolitical Risk Tracker</h1><p class="hero-sub" id="when"></p></div>
+<div class="hero-globe"><svg id="heroGlobe" role="img" aria-label="Globe of today's reported geopolitical events, coloured by severity"></svg>
+<div class="hero-cap" id="heroCap" aria-live="polite"></div></div>
+<a class="hero-cue" href="#overview">Scroll to explore</a>
+</div></header>
+<aside class="side" id="side" aria-label="Sections and filters">
+<a class="side-brand" href="#hero">Geopolitical Risk Tracker</a>
+<nav id="sideNav">
+<a href="#overview" data-sec="overview">Today's assessment</a>
+<a href="#events" data-sec="events">Events<span class="n" id="nEvents"></span></a>
+<a href="#forecasts" data-sec="forecasts">Forecasts<span class="n" id="nFc"></span></a>
+<a href="#energy" data-sec="energy">Energy security</a>
+<a href="#breakdown" data-sec="breakdown">Breakdown</a>
+<a href="#map" data-sec="map">Explore the map</a>
+</nav>
+<div class="side-filters">
+<label>Period<select id="fRange"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="9999">All time</option></select></label>
+<label>Region<select id="fRegion"><option value="">All regions</option></select></label>
+<label>Lens<select id="fLens"><option value="">All risks</option><option value="*">Energy security</option></select></label>
+</div>
+<p class="side-upd" id="sideWhen"></p>
+</aside>
+<div class="scrim" id="scrim"></div>
+<button class="menu-btn" id="menuBtn" aria-controls="side" aria-expanded="false">Sections</button>
+<div class="layout">
+<main class="content">
 <div id="banner"></div>
 
-<section class="panel" id="p-overview" role="tabpanel">
+<section class="sec" id="overview" aria-labelledby="h-overview"><header class="sec-head"><h2 id="h-overview">Today's assessment</h2><p>The most significant development right now, what else is moving, and how overall risk has changed day by day.</p></header>
 <div class="block lead"><div class="lead-main" id="lead"></div><div class="lead-side"><h3>Also moving</h3><ul class="chg" id="moving"></ul></div></div>
 <div class="stats" id="stats"></div>
 <div class="grid2" style="margin-bottom:16px">
 <div class="block" style="margin:0"><h2>Unusual conflict activity</h2><p class="note">GDELT conflict events in the last 7 days compared with each country's own norm.</p><ul class="chg" id="chgGdelt"></ul></div>
-<div class="block" style="margin:0"><h2>Next forecast deadlines</h2><p class="note">Probabilities that the answer will be yes.</p><ul class="chg glance" id="fcGlance"></ul><button class="more" data-go="forecasts">All forecasts and scores</button></div>
+<div class="block" style="margin:0"><h2>Next forecast deadlines</h2><p class="note">Probability that the answer will be yes.</p><div class="pkey"><span><i class="pbar" style="width:22px;height:8px;margin:0;min-width:0;background:var(--s1)"></i>Claude</span><span><i style="width:3px;height:14px;background:var(--ink);border-radius:2px"></i>You</span></div><ul class="chg glance" id="fcGlance"></ul><a class="more" href="#forecasts">All forecasts and scores</a></div>
 </div>
 <div class="block"><h2>Daily risk index</h2><p class="note">Sum of severity across each day's distinct events, each story counted once at its highest severity.</p><div id="trend"></div></div>
 <details class="fold" id="topFold"><summary><span class="sec-h" id="topTitle">Highest-severity headlines</span></summary><div class="body"><p class="note">Severity 4–5, newest first, one headline per event, with Claude's reason for the rating.</p><div id="top"></div></div></details>
 </section>
 
-<section class="panel" id="p-events" role="tabpanel" hidden>
-<div class="block"><h2>Tracked events</h2>
+<section class="sec" id="events" aria-labelledby="h-events"><header class="sec-head"><h2 id="h-events">Events</h2><p>Every story the tracker is following, with repeat coverage grouped so each one counts once.</p></header>
+<div class="block">
 <p class="note">Coverage grouped into distinct stories by Claude over the last 14 days. Select a row to see its headlines.</p>
 <div id="events"></div>
 <details class="inline"><summary>How status is decided</summary><p>Each event's last 3 days are compared with the 7 days before. <b>Escalating</b>: severity up at least a point (with 2+ reports) or coverage up 50% or more (with 4+ reports). <b>Cooling</b>: severity down a point or coverage halved. <b>New</b>: first reported in the last 3 days. <b>Quiet</b>: no reports in 3 days.</p></details></div>
 </section>
 
-<section class="panel" id="p-forecasts" role="tabpanel" hidden>
-<div class="block"><h2>Forecasts</h2>
+<section class="sec" id="forecasts" aria-labelledby="h-forecasts"><header class="sec-head"><h2 id="h-forecasts">Forecasts</h2><p>Specific, dated predictions about the situations being tracked, scored once they resolve.</p></header>
+<div class="block">
 <p class="note">Each week the agent makes specific yes/no forecasts with deadlines. When a deadline passes it checks the news to see what happened, and every forecaster is scored with the Brier score: lower is better, 0 is perfect, and always saying 50% scores 0.25.</p>
 <div class="mini" id="fcScore"></div>
 <h3>Open</h3><div id="fcOpen"></div>
@@ -262,8 +324,8 @@ footer p{margin:10px 0 0;max-width:80ch}
 <details class="inline" style="margin-top:14px"><summary>Add your own forecasts</summary><p>Open <code>my_forecasts.csv</code> in the GitHub repository, select the pencil icon and add a line with the forecast ID and your probability, for example <code>F261022-1,35%</code>. Add <code>yes</code> or <code>no</code> as a third value to settle an outcome yourself. Your forecasts appear after the next daily run.</p></details></div>
 </section>
 
-<section class="panel" id="p-energy" role="tabpanel" hidden>
-<div class="block"><h2>Energy security</h2>
+<section class="sec" id="energy" aria-labelledby="h-energy"><header class="sec-head"><h2 id="h-energy">Energy security</h2><p>Risks to oil and gas routes, Russian energy, critical minerals, the Arctic and energy infrastructure.</p></header>
+<div class="block">
 <p class="note" id="enote">Headlines with an energy-security dimension, tagged by Claude on top of their main risk type.</p>
 <h3>Chokepoint watch</h3><div class="choke" id="choke"></div>
 <div class="grid2">
@@ -273,7 +335,7 @@ footer p{margin:10px 0 0;max-width:80ch}
 <details class="fold"><summary><span class="sec-h" id="eTitle">Energy headlines</span></summary><div class="body"><p class="note">Most severe first, with Claude's note on the energy implication.</p><div id="elist"></div></div></details>
 </section>
 
-<section class="panel" id="p-breakdown" role="tabpanel" hidden>
+<section class="sec" id="breakdown" aria-labelledby="h-breakdown"><header class="sec-head"><h2 id="h-breakdown">Breakdown</h2><p>How events divide by type and region, set against GDELT's independent count of conflict events.</p></header>
 <div class="grid2" style="margin-bottom:16px">
 <div class="block" style="margin:0"><h2>Events by risk type</h2><p class="note">Distinct events in the selected range.</p><div id="cats"></div></div>
 <div class="block" style="margin:0"><h2>Region and risk type</h2><p class="note">Distinct events; darker means more.</p><div class="tw" id="heat"></div><div class="legend" id="hl"></div></div>
@@ -287,8 +349,8 @@ footer p{margin:10px 0 0;max-width:80ch}
 </div>
 </section>
 
-<section class="panel" id="p-globe" role="tabpanel" hidden>
-<div class="block"><h2>Where the risks are</h2>
+<section class="sec" id="map" aria-labelledby="h-map"><header class="sec-head"><h2 id="h-map">Explore the map</h2><p>Rotate and zoom the globe to see where events are happening, sized and coloured by how severe they are.</p></header>
+<div class="block">
 <p class="note">Each marker is one distinct event, placed where it is happening. Size and colour show severity, not how often it was reported, so a single grave event stands out more than a minor story covered many times.</p>
 <div class="globe-wrap">
 <div class="globe-stage"><div class="gbox"><svg id="globe" role="img" aria-label="Interactive globe of geopolitical events, sized and coloured by severity"></svg>
@@ -303,8 +365,9 @@ footer p{margin:10px 0 0;max-width:80ch}
 </div></div>
 </div>
 </section>
+<footer id="foot"></footer>
 </main>
-<div class="wrap"><footer id="foot"></footer></div>
+</div>
 <div class="tip" id="tip"></div>
 <script>
 
@@ -321,7 +384,9 @@ const pills=r=>themesOf(r).map(t=>`<span class="pill">${esc((D.energy||{})[t]||t
 const regions=[...new Set([...D.rows,...(D.gdelt||[])].map(r=>r.region).filter(Boolean))].sort();
 regions.forEach(r=>$('fRegion').insertAdjacentHTML('beforeend',`<option>${esc(r)}</option>`));
 (()=>{const a=D.author||{}, gh=location.hostname.endsWith('github.io')?`https://github.com/${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]||''}`:'';
-  $('when').textContent=`Updated ${D.generated}`+(a.name?`, by ${a.name}`:'');
+  const nEv=(D.events||[]).filter(e=>e.status!=='Quiet').length;
+  $('when').textContent=`An AI analyst reading the world's news every morning${nEv?`, now tracking ${nEv} live events`:''}. Updated ${D.generated}`+(a.name?`, by ${a.name}`:'')+'.';
+  $('sideWhen').textContent=`Updated ${D.generated}`;
   $('foot').innerHTML=`<p>Built with Claude, reading BBC World, Le Monde, Al Jazeera and The Guardian every morning, with GDELT conflict data for comparison.${gh?` <a href="${esc(gh)}">Method and source code</a>.`:''}${a.name?` Made by ${a.url?`<a href="${esc(a.url)}">${esc(a.name)}</a>`:esc(a.name)}.`:''}</p><p>Severity ratings, categories, event groupings and forecasts are model judgements and can be wrong. Check the original reporting before relying on them.</p>`;})();
 if(D.run&&D.run.error)$('banner').innerHTML=`<div class="banner" style="border-left-color:var(--crit)"><b>News analysis failed on the last run</b> (${esc(new Date(D.run.started_at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}). ${esc(D.run.error)} The GDELT section is unaffected.</div>`;
 else if(D.demo)$('banner').innerHTML='<div class="banner"><b>Demo data.</b> These rows are synthetic placeholders, not real news. Run <code>python agent.py</code> with an API key to replace them.</div>';
@@ -352,8 +417,10 @@ const ST={Escalating:['▲','up'],New:['●','new'],Steady:['–',''],Cooling:['
 const stPill=s=>`<span class="st ${ST[s][1]}">${ST[s][0]} ${s}</span>`;
 const fmtDay=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const pct=p=>p==null?'–':Math.round(p*100)+'%';
+const pbar=(p,me)=>`<div class="pbar" role="img" aria-label="Claude ${pct(p)}${me!=null?', you '+pct(me):''}"><span class="f" style="width:${Math.round(p*100)}%"></span>${me!=null?`<span class="me" style="left:${Math.round(me*100)}%"></span>`:''}</div>`;
 
-const evScore=e=>({Escalating:3,New:2,Steady:1,Cooling:0.5,Quiet:0}[e.status])+e.recent_severity+Math.min(e.recent_reports,12)/6;
+// Most significant = most severe first; status and coverage only break ties between equally severe events.
+const evScore=e=>e.recent_severity*10+({Escalating:3,New:2,Steady:1.5,Cooling:0.5,Quiet:0}[e.status])+Math.min(e.recent_reports,12)/12;
 const plural=(n,w)=>`${n} ${w}${n==1?'':'s'}`;
 
 function lead(reg,geo){
@@ -366,10 +433,12 @@ function lead(reg,geo){
     $('moving').innerHTML='<li><span class="d">Events appear once headlines have been grouped.</span></li>';return;
   }
   const hl=L.headlines.slice(0,3);
-  $('lead').innerHTML=`<div class="lead-meta">${stPill(L.status)}<span>${esc(L.country)}</span></div>
-    <h2 class="lead-h">${esc(L.name)}</h2>
+  G.leadEv=L;
+  $('lead').innerHTML=`<div class="lead-top"><div><div class="lead-meta">${stPill(L.status)}<span>${esc(L.place||L.country)}</span></div>
+    <h2 class="lead-h">${esc(L.name)}</h2></div><svg class="locator" id="locator" viewBox="0 0 132 132" role="img" aria-label="Location of ${esc(L.place||L.country)}"></svg></div>
     <p class="lead-sum">${plural(L.recent_reports,'report')} in the last three days and ${L.reports} in total, from ${plural(L.sources,'outlet')}. Highest severity recently: ${L.recent_severity} out of 5. First reported ${fmtDay(L.first_seen)}.</p>
     <ul class="lead-hl">${hl.map(h=>`<li>${h.link?`<a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.title)}</a>`:esc(h.title)}<span class="src">${esc(h.source)}, ${fmtDay(h.day)}</span></li>`).join('')}</ul>`;
+  if(G.ready)drawLocator();
   const mv=ev.slice(1).filter(e=>e.status==='Escalating'||e.status==='New'||(e.status==='Cooling'&&e.max_severity>=3)).slice(0,6);
   $('moving').innerHTML=mv.map(e=>`<li><span class="ic" style="color:${e.status==='Escalating'?'var(--crit)':'var(--ink2)'}" aria-hidden="true">${ST[e.status][0]}</span><div><div class="t">${esc(e.name)}</div><div class="d">${e.status} in ${esc(e.country)}, ${plural(e.recent_reports,'report')} in 3 days</div></div></li>`).join('')
     ||'<li><span class="d">Nothing else is moving sharply.</span></li>';
@@ -391,10 +460,10 @@ function fcRender(){
     +tile('Your Brier score',S.me==null?'–':S.me.toFixed(3),S.mine_count?`Claude scored ${S.ai_on_mine.toFixed(3)} on the same ${S.mine_count}`:'add yours in my_forecasts.csv');
   const open=F.filter(f=>f.status==='open').sort((a,b)=>a.deadline<b.deadline?-1:1), done=F.filter(f=>f.status!=='open');
   $('nFc').textContent=open.length||'';
-  $('fcGlance').innerHTML=open.slice(0,3).map(f=>`<li><div><p class="fq">${esc(f.question)}</p><div class="d">By ${fmtDay(f.deadline)}</div></div><div class="big-pct">${pct(f.probability)}<small>Claude${f.my_probability!=null?`, you ${pct(f.my_probability)}`:''}</small></div></li>`).join('')
+  $('fcGlance').innerHTML=open.slice(0,3).map(f=>`<li><div><p class="fq">${esc(f.question)}</p><div class="d">By ${fmtDay(f.deadline)}</div>${pbar(f.probability,f.my_probability)}</div><div class="big-pct">${pct(f.probability)}<small>Claude${f.my_probability!=null?`, you ${pct(f.my_probability)}`:''}</small></div></li>`).join('')
     ||'<li><span class="d">The first forecasts are made on the next daily run.</span></li>';
   $('fcOpen').innerHTML=open.length?'<div class="tw"><table class="list"><tr><th>Question</th><th>Deadline</th><th>Claude</th><th>You</th></tr>'+open.map(f=>
-    `<tr><td class="q"><p class="fq">${esc(f.question)}</p><details class="inline"><summary>Criteria and reasoning</summary><p><b>Yes if:</b> ${esc(f.criteria)}</p><p><b>Reasoning:</b> ${esc(f.rationale)}</p><p>ID for my_forecasts.csv: <code>${esc(f.id)}</code></p></details></td><td style="white-space:nowrap">${fmtDay(f.deadline)}</td><td class="pct">${pct(f.probability)}</td><td class="pct">${pct(f.my_probability)}</td></tr>`).join('')+'</table></div>'
+    `<tr><td class="q"><p class="fq">${esc(f.question)}</p><details class="inline"><summary>Criteria and reasoning</summary><p><b>Yes if:</b> ${esc(f.criteria)}</p><p><b>Reasoning:</b> ${esc(f.rationale)}</p><p>ID for my_forecasts.csv: <code>${esc(f.id)}</code></p></details></td><td style="white-space:nowrap">${fmtDay(f.deadline)}</td><td class="pct" style="min-width:110px">${pct(f.probability)}${pbar(f.probability,f.my_probability)}</td><td class="pct">${pct(f.my_probability)}</td></tr>`).join('')+'</table></div>'
     :'<p class="note">The first forecasts are made on the next daily run.</p>';
   $('fcDone').innerHTML=done.length?'<div class="tw"><table class="list"><tr><th>Question</th><th>Outcome</th><th>Claude</th><th>You</th></tr>'+done.map(f=>
     `<tr><td class="q">${esc(f.question)}${f.resolution_note?`<div class="sub">${esc(f.resolution_note)}</div>`:''}</td><td><b>${f.status==='unresolvable'?'Unresolved':f.outcome?'Yes':'No'}</b></td><td class="pct">${pct(f.probability)}${f.brier_ai!=null?`<div class="sub">Brier ${f.brier_ai.toFixed(2)}</div>`:''}</td><td class="pct">${pct(f.my_probability)}${f.brier_me!=null?`<div class="sub">Brier ${f.brier_me.toFixed(2)}</div>`:''}</td></tr>`).join('')+'</table></div>'
@@ -564,9 +633,10 @@ async function globeOpen(){
     G.countries=topojson.feature(world,world.objects.countries).features.filter(f=>f.properties.name!=='Antarctica');
     G.byName=new Map(G.countries.map(f=>[f.properties.name,f]));
     G.centroid=new Map(G.countries.map(f=>[f.properties.name,d3.geoCentroid(f)]));
-    globeBuild(); G.ready=true; globeUpdate();
+    globeBuild(); G.ready=true; globeUpdate(); heroBuild(); drawLocator();
     $('ghint').textContent='Drag to rotate. Scroll or pinch to zoom. Select a marker for details.';
-  }catch(e){$('ghint').textContent='The globe could not load. Check your connection and refresh the page.';G.loading=false}
+  }catch(e){$('ghint').textContent='The globe could not load. Check your connection and refresh the page.';G.loading=false;
+    $('heroGlobe').outerHTML='<p class="hero-fallback">The globe needs an internet connection to load.</p>'}
 }
 const mapName=c=>ALIAS[c]||c;
 function eventPoint(e){
@@ -613,7 +683,7 @@ function globeBuild(){
   $('gShade').onchange=()=>{G.shade=$('gShade').value;globeUpdate()};
   $('gLegend').innerHTML=[1,2,3,4,5].map(s=>`<div><svg width="30" height="30" aria-hidden="true"><circle cx="15" cy="15" r="${SR[s]}" fill="${sevC(s)}" stroke="var(--surface)" stroke-width="1.5"/></svg>${s}</div>`).join('')
     +`<div><svg width="30" height="30" aria-hidden="true"><circle cx="15" cy="15" r="7" fill="${sevC(3)}" stroke="var(--surface)" stroke-width="1.5"/><circle cx="15" cy="15" r="11" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg>Escalating</div>`;
-  window.addEventListener('resize',()=>{if(!$('p-globe').hidden)globeDraw()});
+  window.addEventListener('resize',()=>globeDraw());
 }
 
 function globeUpdate(){
@@ -681,21 +751,83 @@ function globeSide(){
   $('gSide').querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{const ev=G.events.find(x=>x.id===b.dataset.id);G.sel=ev.id;flyTo(ev.pt);globeSide()});
 }
 
-// tabs: remember the open tab in the address (#forecasts etc.)
-const TABS=['overview','events','forecasts','energy','breakdown','globe'];
-function openTab(name,push){
-  if(!TABS.includes(name))name='overview';
-  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===name)));
-  TABS.forEach(t=>$('p-'+t).hidden=t!==name);
-  if(push)history.replaceState(null,'','#'+name);
-  if(name==='globe')globeOpen();
+// ---------------------------------------------------------------- hero globe
+const HC=['#000','#7a4c3c','#b05c3c','#e8763f','#ff9d5e','#ffd6ae'];   // severity on the night globe: brighter = more severe
+const H={};
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function heroBuild(){
+  const svg=d3.select('#heroGlobe'),S=1000;
+  svg.attr('viewBox',`0 0 ${S} ${S}`);
+  H.proj=d3.geoOrthographic().translate([S/2,S/2]).scale(S/2-40).clipAngle(90).precision(.4);H.path=d3.geoPath(H.proj);
+  const defs=svg.append('defs');
+  const g=defs.append('radialGradient').attr('id','atmo');
+  g.append('stop').attr('offset','62%').attr('stop-color','#3d6ea8').attr('stop-opacity',.35);
+  g.append('stop').attr('offset','100%').attr('stop-color','#3d6ea8').attr('stop-opacity',0);
+  defs.append('filter').attr('id','glow').attr('x','-200%').attr('y','-200%').attr('width','500%').attr('height','500%')
+    .append('feGaussianBlur').attr('stdDeviation',7);
+  svg.append('circle').attr('cx',S/2).attr('cy',S/2).attr('r',S/2).attr('fill','url(#atmo)');
+  H.sphere=svg.append('path').datum({type:'Sphere'}).attr('fill','#0f2238').attr('stroke','#2b4a70').attr('stroke-width',1.2);
+  H.grat=svg.append('path').datum(d3.geoGraticule10()).attr('fill','none').attr('stroke','#1b3352').attr('stroke-width',.8);
+  H.land=svg.append('g').selectAll('path').data(G.countries).join('path').attr('fill','#1d3657').attr('stroke','#2f507a').attr('stroke-width',.7);
+  H.glow=svg.append('g').attr('filter','url(#glow)');H.dots=svg.append('g');
+  const ev=(D.events||[]).filter(e=>e.status!=='Quiet').map(e=>({...e,pp:eventPoint(e)})).filter(e=>e.pp).sort((a,b)=>a.max_severity-b.max_severity);
+  H.ev=ev;
+  const L=[...ev].sort((a,b)=>evScore(b)-evScore(a))[0];
+  H.target=L?L.pp.pt:[30,25];H.lead=L;
+  if(L)$('heroCap').innerHTML=`<div class="k">The globe has turned to today's most serious development</div><h2>${esc(L.name)}</h2><p>${esc(L.place||L.country)}. Severity ${L.recent_severity||L.max_severity} out of 5, ${plural(L.recent_reports,'report')} in the last three days.</p><a href="#overview">Read today's assessment</a>`;
+  H.t0=performance.now();
+  heroDraw();
+  addEventListener('scroll',heroTick,{passive:true});addEventListener('resize',heroTick);
+  if(!reduceMotion)(function spin(){if(scrollY<innerHeight*2.2)heroDraw();requestAnimationFrame(spin)})();
 }
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{openTab(b.dataset.tab,true);window.scrollTo({top:0})});
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{openTab(b.dataset.go,true);window.scrollTo({top:0})});
-openTab(location.hash.slice(1));
-window.addEventListener('hashchange',()=>openTab(location.hash.slice(1)));
+let heroQueued=false;
+function heroTick(){if(!heroQueued){heroQueued=true;requestAnimationFrame(()=>{heroQueued=false;heroDraw()})}}
+function heroProgress(){const el=$('hero');return Math.max(0,Math.min(1,scrollY/Math.max(1,el.offsetHeight-innerHeight)))}
+function heroDraw(){
+  if(!H.proj)return;
+  const p=heroProgress(), e=p*p*(3-2*p);                                     // smooth ease
+  const drift=reduceMotion?0:((performance.now()-H.t0)/1000*4)*(1-e);       // slow idle turn that fades out as you scroll
+  const lam=-H.target[0]+(1-e)*200+drift, phi=-H.target[1]*e*0.85+(1-e)*-12;
+  H.proj.rotate([lam,phi]);
+  H.sphere.attr('d',H.path);H.grat.attr('d',H.path);H.land.attr('d',H.path);
+  const c=[-lam,-phi], vis=H.ev.filter(x=>d3.geoDistance(x.pp.pt,c)<Math.PI/2-0.03);
+  const R=x=>SR[x.max_severity||1]*1.9;
+  H.dots.selectAll('circle').data(vis,x=>x.id).join('circle').attr('cx',x=>H.proj(x.pp.pt)[0]).attr('cy',x=>H.proj(x.pp.pt)[1])
+    .attr('r',R).attr('fill',x=>HC[x.max_severity||1]).attr('stroke','#0a1422').attr('stroke-width',1.5);
+  H.glow.selectAll('circle').data(vis.filter(x=>x.max_severity>=4),x=>x.id).join('circle').attr('cx',x=>H.proj(x.pp.pt)[0]).attr('cy',x=>H.proj(x.pp.pt)[1])
+    .attr('r',x=>R(x)*1.8).attr('fill',x=>HC[x.max_severity]).attr('opacity',.55);
+  $('heroText').style.transform=`translateY(${-e*30}px)`;$('heroText').style.opacity=String(1-e*0.12);
+  document.querySelector('.hero-cue').style.opacity=p>0.04?'0':'1';
+  $('heroCap').classList.toggle('on',p>0.78&&!!H.lead);
+}
 
-$('fRange').onchange=render;$('fRegion').onchange=render;$('fLens').onchange=render;render();
+function drawLocator(){
+  const el=$('locator'),L=G.leadEv;if(!el||!L||!G.ready)return;
+  const p=eventPoint(L);if(!p)return el.remove();
+  const svg=d3.select(el);svg.selectAll('*').remove();
+  const proj=d3.geoOrthographic().translate([66,66]).scale(62).rotate([-p.pt[0],-p.pt[1]*0.8]).clipAngle(90),path=d3.geoPath(proj);
+  svg.append('path').datum({type:'Sphere'}).attr('class','o').attr('d',path);
+  svg.append('g').selectAll('path').data(G.countries).join('path').attr('class','l').attr('d',path);
+  const [x,y]=proj(p.pt);
+  svg.append('circle').attr('cx',x).attr('cy',y).attr('r',12).attr('fill',sevC(L.max_severity)).attr('opacity',.25);
+  svg.append('circle').attr('cx',x).attr('cy',y).attr('r',5.5).attr('fill',sevC(L.max_severity)).attr('stroke','var(--surface)').attr('stroke-width',1.5);
+}
+
+// ---------------------------------------------------------------- side menu
+(function menu(){
+  const side=$('side'),btn=$('menuBtn'),scrim=$('scrim'),links=[...document.querySelectorAll('#sideNav a')];
+  const past=()=>scrollY>$('hero').offsetHeight-innerHeight*0.55;
+  const onScroll=()=>{const show=past();side.classList.toggle('show',show);btn.classList.toggle('show',show);if(!show)close()};
+  const close=()=>{side.classList.remove('open');scrim.classList.remove('on');btn.setAttribute('aria-expanded','false')};
+  btn.onclick=()=>{const o=!side.classList.contains('open');side.classList.toggle('open',o);scrim.classList.toggle('on',o);btn.setAttribute('aria-expanded',String(o))};
+  scrim.onclick=close;links.forEach(a=>a.addEventListener('click',close));
+  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.dataset.sec===en.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
+  document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+})();
+
+$('fRange').onchange=render;$('fRegion').onchange=render;$('fLens').onchange=render;render();globeOpen();
 </script></body></html>"""
 
 if __name__ == "__main__":

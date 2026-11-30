@@ -1,4 +1,4 @@
-# Geopolitical Risk Monitor
+# Geopolitical Risk Tracker
 
 An AI agent that reads headlines from major international news outlets (BBC, Le Monde, Al Jazeera, The Guardian), uses Claude to classify each one by country, region, risk type and severity, and tracks how geopolitical risk changes over time on a dashboard.
 
@@ -26,6 +26,10 @@ Tracking the past is easy; the test of an analytical tool is whether it can anti
 - **Resolution:** after the deadline, Claude reads the relevant stored headlines and decides YES, NO or *unclear*. It is told that missing coverage is not evidence of NO. Questions still unclear two weeks after the deadline are marked unresolvable and excluded from scoring.
 - **Human forecaster:** I add my own probabilities (and can override an outcome) in `my_forecasts.csv`.
 - **Scoring:** each forecast gets a [Brier score](https://en.wikipedia.org/wiki/Brier_score), (probability − outcome)², where 0 is perfect and always saying 50% scores 0.25. The dashboard compares Claude and me on the same questions.
+
+## Design
+
+The page opens on a full-screen night globe showing every live event, coloured and sized by severity. As you scroll, the globe turns to settle on the day's most severe development, which is then named in a caption. A side menu (a "Sections" button on phones) links to each part of the page and holds the filters. Everything else is built to be scanned: a lead story with a locator globe, probability bars on forecasts, and long headline lists folded away until needed.
 
 ## Globe
 
