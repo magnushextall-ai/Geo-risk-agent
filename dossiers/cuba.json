@@ -1,0 +1,729 @@
+{
+ "id": "cuba",
+ "title": "Cuba: US strikes and a deepening humanitarian crisis",
+ "country": "Cuba",
+ "match": [
+  "Cuba"
+ ],
+ "level": "Severe",
+ "confidence": "Medium",
+ "updated": "2026-12-30",
+ "status": "Published",
+ "dek": "On 28 December the United States bombed a military site in the port of Havana. It was the first US attack on Cuba since the Bay of Pigs in 1961, and it came after a year in which a US fuel blockade pushed the island into its worst humanitarian crisis in decades.",
+ "sources": {
+  "un-sg": {
+   "title": "US military attack on Cuba violates international law says UN chief",
+   "outlet": "UN News",
+   "date": "2026-12-28",
+   "url": "https://news.un.org/en/story/2026/12/1169081",
+   "type": "Official"
+  },
+  "un-sc-press": {
+   "title": "United States Strike on Cuba Draws Sharp Condemnation in Security Council (SC/16560)",
+   "outlet": "UN Press",
+   "date": "2026-12-29",
+   "url": "https://press.un.org/en/2026/sc16560.doc.htm",
+   "type": "Official"
+  },
+  "un-sc-live": {
+   "title": "Security Council LIVE: US attack on Cuba",
+   "outlet": "UN News",
+   "date": "2026-12-29",
+   "url": "https://news.un.org/en/story/2026/12/1169085",
+   "type": "Official"
+  },
+  "un-sc-transcript": {
+   "title": "Security Council, 10314th meeting: transcript",
+   "outlet": "UN Transcripts",
+   "date": "2026-12-29",
+   "url": "https://transcripts.un.org/en/sc/10314",
+   "type": "Official"
+  },
+  "un-cuba-press": {
+   "title": "UN / Cuba press encounter (Cuban ambassador)",
+   "outlet": "UN UNifeed",
+   "date": "2026-12-28",
+   "url": "https://media.un.org/unifeed/en/asset/d371/d3712122",
+   "type": "Official"
+  },
+  "aj-know": {
+   "title": "US launches strike on Cuba: What we know",
+   "outlet": "Al Jazeera",
+   "date": "2026-12-28",
+   "url": "https://www.aljazeera.com/news/2026/12/28/us-launches-strike-on-cuba-what-we-know",
+   "type": "News"
+  },
+  "aj-ties": {
+   "title": "Cuba cuts diplomatic ties with US after attack, vows to respond forcefully",
+   "outlet": "Al Jazeera",
+   "date": "2026-12-28",
+   "url": "https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks",
+   "type": "News"
+  },
+  "aj-why": {
+   "title": "Why did Trump strike Cuba now?",
+   "outlet": "Al Jazeera",
+   "date": "2026-12-28",
+   "url": "https://www.aljazeera.com/news/2026/12/28/why-did-trump-strike-cuba-now",
+   "type": "News"
+  },
+  "aj-timeline": {
+   "title": "From the Bay of Pigs to Havana air strikes: A timeline of US-Cuba tensions",
+   "outlet": "Al Jazeera",
+   "date": "2026-12-28",
+   "url": "https://www.aljazeera.com/news/2026/12/28/from-the-bay-of-pigs-to-havana-air-strikes-a-timeline-of-us-cuba-tensions",
+   "type": "News"
+  },
+  "aj-react": {
+   "title": "World reacts to US military attack on Cuba",
+   "outlet": "Al Jazeera",
+   "date": "2026-12-28",
+   "url": "https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba",
+   "type": "News"
+  },
+  "aj-maps": {
+   "title": "US strikes Cuba: The Caribbean island explained in maps and charts",
+   "outlet": "Al Jazeera",
+   "date": "2026-12-28",
+   "url": "https://www.aljazeera.com/news/2026/12/28/us-strikes-cuba-the-caribbean-island-explained-in-maps-and-charts",
+   "type": "News"
+  },
+  "aj-live": {
+   "title": "US strikes Cuba live: Diaz-Canel says US claim of drone threat 'ridiculous'",
+   "outlet": "Al Jazeera",
+   "date": "2026-12-30",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders",
+   "type": "News"
+  },
+  "aj-uk": {
+   "title": "UK PM 'can't support' but avoids condemning US attack on Cuba",
+   "outlet": "Al Jazeera",
+   "date": "2026-12-29",
+   "url": "https://aljazeera.com/news/2026/12/29/uk-pm-cant-support-but-avoids-condemning-us-attack-on-cuba",
+   "type": "News"
+  },
+  "f24-strike": {
+   "title": "'Chance to free Cuba': Trump announces US 'precision' strike on the Port of Havana",
+   "outlet": "France 24 / AFP",
+   "date": "2026-12-28",
+   "url": "https://www.france24.com/en/americas/20261228-chance-to-free-cuba-trump-announces-us-precision-strike-on-the-port-of-havana",
+   "type": "News"
+  },
+  "f24-observers": {
+   "title": "'Not really a surprise': What a Havana resident saw as US strikes hit Cuba",
+   "outlet": "France 24",
+   "date": "2026-12-29",
+   "url": "https://www.france24.com/en/americas/20261229-eyewitness-account-images-cuba-us-strikes",
+   "type": "News"
+  },
+  "f24-drones": {
+   "title": "Experts call Cuban drones targeted by US 'small' and 'unsophisticated'",
+   "outlet": "France 24 / AFP",
+   "date": "2026-12-28",
+   "url": "https://www.france24.com/en/live-news/20261228-experts-call-cuban-drones-targeted-by-us-small-and-unsophisticated",
+   "type": "News"
+  },
+  "f24-us": {
+   "title": "'What is the plan?': Even Trump allies are weary over new foreign intervention in Cuba",
+   "outlet": "France 24",
+   "date": "2026-12-28",
+   "url": "https://www.france24.com/en/americas/20261228-strikes-on-cuba-met-with-scattered-support-but-widespread-doubt-in-the-united-states",
+   "type": "News"
+  },
+  "f24-history": {
+   "title": "From Fidel Castro's revolution to US strikes: Five key moments in Cuba's history",
+   "outlet": "France 24",
+   "date": "2026-12-28",
+   "url": "https://www.france24.com/en/americas/20261228-fidel-castro-revolution-us-strikes-five-key-moments-cuba-history",
+   "type": "News"
+  },
+  "un-hum-dec": {
+   "title": "Cuba facing its 'most difficult year' in decades",
+   "outlet": "UN News",
+   "date": "2026-12-15",
+   "url": "https://news.un.org/en/story/2026/12/1169010",
+   "type": "Humanitarian"
+  },
+  "ocha-aug": {
+   "title": "Cuba: United Nations Plan of Action Monthly Monitoring (August 2026)",
+   "outlet": "OCHA",
+   "date": "2026-09",
+   "url": "https://www.unocha.org/publications/report/cuba/cuba-united-nations-plan-action-monthly-monitoring-august-2026",
+   "type": "Humanitarian"
+  },
+  "acaps-apr": {
+   "title": "Cuba: Impact of the oil blockade on humanitarian needs (Briefing note)",
+   "outlet": "ACAPS via ReliefWeb",
+   "date": "2026-04-17",
+   "url": "https://reliefweb.int/report/cuba/cuba-impact-oil-blockade-humanitarian-needs-briefing-note-17-april-2026",
+   "type": "Humanitarian"
+  },
+  "acaps-country": {
+   "title": "Cuba country page",
+   "outlet": "ACAPS",
+   "date": "2026",
+   "url": "https://www.acaps.org/en/countries/cuba",
+   "type": "Humanitarian"
+  },
+  "un-feb": {
+   "title": "Cuba: UN warns of possible humanitarian 'collapse', as oil supplies dwindle",
+   "outlet": "UN News",
+   "date": "2026-02-05",
+   "url": "https://news.un.org/en/story/2026/02/1166895",
+   "type": "Humanitarian"
+  },
+  "un-turk": {
+   "title": "Children are dying as US sanctions push Cuba to the brink, warns UN human rights chief",
+   "outlet": "UN News",
+   "date": "2026-06",
+   "url": "https://news.un.org/en/story/2026/06/1167671",
+   "type": "Human rights"
+  },
+  "ohchr-aug": {
+   "title": "Cuba: UN experts condemn new US sanctions as humanitarian crisis deepens",
+   "outlet": "UN Human Rights Office",
+   "date": "2026-08-06",
+   "url": "https://www.ohchr.org/en/press-releases/2026/08/cuba-un-experts-condemn-new-us-sanctions-humanitarian-crisis-deepens",
+   "type": "Human rights"
+  },
+  "crs-overview": {
+   "title": "Cuba: U.S. Policy Overview (IF10045)",
+   "outlet": "US Congressional Research Service",
+   "date": "2025",
+   "url": "https://www.congress.gov/crs-product/IF10045",
+   "type": "Background"
+  },
+  "crs-sanctions": {
+   "title": "Cuba Sanctions: Legislative Restrictions Limiting the Normalization of Relations (R43888)",
+   "outlet": "US Congressional Research Service",
+   "date": "",
+   "url": "https://www.congress.gov/crs-product/R43888",
+   "type": "Background"
+  },
+  "crs-eo": {
+   "title": "U.S. Policy Toward Cuba: Recent Developments and Congressional Considerations (IN12650)",
+   "outlet": "US Congressional Research Service",
+   "date": "2026-02",
+   "url": "https://www.congress.gov/crs-product/IN12650",
+   "type": "Background"
+  },
+  "f24-live-fr": {
+   "title": "Cuba : l'objectif militaire a été \"atteint\" selon Donald Trump qui avertit contre toute riposte (live)",
+   "outlet": "France 24 (French)",
+   "date": "2026-12-28",
+   "url": "https://france24.com/fr/am%C3%A9riques/20261228-en-direct-trump-annonce-avoir-lanc%C3%A9-frappe-pr%C3%A9cision-la-havane-cuba",
+   "type": "News"
+  }
+ },
+ "happened": [
+  {
+   "label": "Confirmed",
+   "key": true,
+   "text": "In the early hours of Monday 28 December, US aircraft struck a military facility and naval shipyard in the port of Havana. US officials said four warehouse units were hit.",
+   "src": [
+    "un-sc-press",
+    "aj-know",
+    "f24-strike",
+    "aj-maps"
+   ]
+  },
+  {
+   "label": "Claimed",
+   "who": "US government",
+   "key": true,
+   "text": "President Trump said the aim was to “eliminate” Cuba’s offensive drone and missile programme, and that the site was used to build and test attack drones that were a “direct threat” to the US. He said 32 bombs were dropped.",
+   "src": [
+    "aj-know",
+    "f24-strike",
+    "f24-observers"
+   ]
+  },
+  {
+   "label": "Claimed",
+   "who": "Cuban government",
+   "key": true,
+   "text": "President Miguel Díaz-Canel said one person was injured, called the attack “completely unjustified” and denied that Cuba has acquired or developed offensive weapons. He later said the damaged plants made stoves and cookware.",
+   "src": [
+    "aj-ties",
+    "aj-know",
+    "aj-live"
+   ]
+  },
+  {
+   "label": "Confirmed",
+   "key": true,
+   "text": "Cuba severed diplomatic relations with the United States and asked for emergency meetings of the UN Security Council and General Assembly.",
+   "src": [
+    "un-sg",
+    "un-cuba-press",
+    "aj-ties"
+   ]
+  },
+  {
+   "label": "Confirmed",
+   "text": "UN Secretary-General António Guterres condemned the strikes as a violation of international law. The Security Council held an emergency meeting on 29 December at the request of Cuba, Russia and China.",
+   "src": [
+    "un-sg",
+    "un-sc-press",
+    "un-sc-live"
+   ]
+  },
+  {
+   "label": "Claimed",
+   "who": "both sides",
+   "text": "Trump says Secretary of State Marco Rubio is delivering terms and that he speaks with Cuban leaders daily. Cuba’s UN envoy says there have been no talks since the attack.",
+   "src": [
+    "aj-live",
+    "aj-know"
+   ]
+  }
+ ],
+ "whynow": [
+  {
+   "label": "Confirmed",
+   "key": true,
+   "text": "The strike capped a year of US pressure. On 29 January 2026 an executive order declared the Cuban government’s policies an “unusual and extraordinary threat”, aimed at cutting Cuba off from foreign oil.",
+   "src": [
+    "crs-eo",
+    "un-turk",
+    "aj-why"
+   ]
+  },
+  {
+   "label": "Confirmed",
+   "key": true,
+   "text": "Cuba lost its closest ally when US forces seized Venezuela’s president Nicolás Maduro in Caracas on 3 January 2026, ending Venezuelan oil support.",
+   "src": [
+    "aj-timeline",
+    "f24-history"
+   ]
+  },
+  {
+   "label": "Confirmed",
+   "text": "Military signals built up through December: US personnel deployed to Guantánamo Bay for exercises, and a US warship was seen off Cuba’s north coast on 24 December.",
+   "src": [
+    "aj-timeline",
+    "aj-maps"
+   ]
+  },
+  {
+   "label": "Confirmed",
+   "text": "A day before the strike, Caribbean (CARICOM) leaders had offered to mediate between Washington and Havana.",
+   "src": [
+    "aj-react",
+    "f24-strike"
+   ]
+  },
+  {
+   "label": "Analysis",
+   "text": "Analysts quoted by Al Jazeera and France 24 note the timing: Congress was in recess, and control of Congress changes hands in early January. They disagree on whether this mattered.",
+   "src": [
+    "aj-why",
+    "f24-us"
+   ],
+   "conf": "Medium"
+  }
+ ],
+ "timeline": [
+  {
+   "date": "1959",
+   "title": "Revolution",
+   "text": "Fidel Castro’s forces oust Fulgencio Batista, a US ally, and a one-party communist state follows.",
+   "src": [
+    "aj-timeline",
+    "f24-history"
+   ]
+  },
+  {
+   "date": "1961",
+   "title": "Bay of Pigs",
+   "text": "The US cuts diplomatic ties. In April, CIA-trained Cuban exiles invade at the Bay of Pigs and are defeated within days.",
+   "src": [
+    "aj-timeline",
+    "aj-why"
+   ]
+  },
+  {
+   "date": "1962",
+   "title": "Embargo and missile crisis",
+   "text": "President Kennedy proclaims a trade embargo in February. In October, a US naval blockade aims to stop Soviet missiles reaching Cuba.",
+   "src": [
+    "crs-sanctions",
+    "aj-timeline"
+   ]
+  },
+  {
+   "date": "1996",
+   "title": "Embargo becomes law",
+   "text": "Cuban jets shoot down two Brothers to the Rescue planes. Congress passes the LIBERTAD (Helms-Burton) Act, which codifies the embargo.",
+   "src": [
+    "crs-sanctions",
+    "aj-timeline"
+   ]
+  },
+  {
+   "date": "2015",
+   "title": "The thaw",
+   "text": "The Obama administration restores diplomatic relations and removes Cuba from the state sponsors of terrorism list.",
+   "src": [
+    "crs-overview",
+    "aj-timeline"
+   ]
+  },
+  {
+   "date": "2017",
+   "title": "Reversal",
+   "text": "The first Trump administration reverses course, with new sanctions on companies controlled by the Cuban military.",
+   "src": [
+    "crs-overview",
+    "aj-timeline"
+   ]
+  },
+  {
+   "date": "2025",
+   "title": "Back on the list",
+   "text": "The Biden administration removes Cuba from the terrorism list; Trump re-lists it on returning to office. In October, Hurricane Melissa strikes.",
+   "src": [
+    "aj-timeline",
+    "un-hum-dec"
+   ]
+  },
+  {
+   "date": "Jan 2026",
+   "title": "Maduro seized; oil cut off",
+   "text": "US forces seize Nicolás Maduro on 3 January. On 29 January an executive order targets oil shipments to Cuba.",
+   "src": [
+    "aj-timeline",
+    "crs-eo",
+    "f24-history"
+   ]
+  },
+  {
+   "date": "Mar 2026",
+   "title": "National blackouts",
+   "text": "Three nationwide blackouts in March alone, with the whole grid at zero output.",
+   "src": [
+    "acaps-apr"
+   ]
+  },
+  {
+   "date": "May–Jul 2026",
+   "title": "Sanctions widen",
+   "text": "New sanctions, some extraterritorial, and the US indicts Raúl Castro over the 1996 shootdown. On 23 July energy companies are sanctioned.",
+   "src": [
+    "un-turk",
+    "ohchr-aug",
+    "aj-timeline"
+   ]
+  },
+  {
+   "date": "Dec 2026",
+   "title": "Build-up",
+   "text": "Leaflets dropped over Havana (4 Dec); Díaz-Canel warns of “hell on earth” (19 Dec); a US warship off the coast (24 Dec); CARICOM offers mediation (27 Dec).",
+   "src": [
+    "aj-timeline",
+    "aj-react"
+   ]
+  },
+  {
+   "date": "28 Dec 2026",
+   "title": "Strike on Havana",
+   "text": "US jets strike the port of Havana. Cuba cuts ties; the UN Security Council meets the next day.",
+   "src": [
+    "un-sg",
+    "aj-know",
+    "un-sc-press"
+   ]
+  }
+ ],
+ "humanitarian": {
+  "stats": [
+   {
+    "value": "4.2m",
+    "label": "people in need",
+    "src": [
+     "un-hum-dec"
+    ],
+    "date": "Dec 2026"
+   },
+   {
+    "value": "76%",
+    "label": "of essential medicines unavailable",
+    "src": [
+     "un-hum-dec"
+    ],
+    "date": "Dec 2026"
+   },
+   {
+    "value": "< ⅓",
+    "label": "of electricity demand met (45% in January)",
+    "src": [
+     "ocha-aug"
+    ],
+    "date": "Aug 2026"
+   },
+   {
+    "value": "1–2m",
+    "label": "people estimated to have emigrated since 2022",
+    "src": [
+     "acaps-country"
+    ],
+    "date": "2026"
+   }
+  ],
+  "points": [
+   {
+    "label": "Confirmed",
+    "text": "The UN says health, water and food needs have “grown dramatically” since US sanctions were tightened in January. Nearly 1 million people (about 10% of the population) receive food support, and more than 2.3 million face water cuts lasting over two weeks.",
+    "src": [
+     "un-hum-dec",
+     "un-feb"
+    ]
+   },
+   {
+    "label": "Confirmed",
+    "text": "By mid-May, daily blackouts regularly exceeded 20 hours. By August some households had only two to four hours of electricity a day, and water shortages affected about 3.5 million people.",
+    "src": [
+     "un-turk",
+     "ocha-aug"
+    ]
+   },
+   {
+    "label": "Confirmed",
+    "text": "The economy was already weak: GDP fell around 15% between 2018 and 2025, and the UN expects it to shrink by well over 10% in 2026.",
+    "src": [
+     "un-hum-dec"
+    ]
+   },
+   {
+    "label": "Confirmed",
+    "text": "The UN plan for Cuba asked for $94 million to reach 2 million people. It had reached 1.7 million with about 60% of the money. The UN’s top official in Cuba says needs could double.",
+    "src": [
+     "un-hum-dec"
+    ]
+   }
+  ]
+ },
+ "actors": [
+  {
+   "name": "United States",
+   "wants": "The Cuban government to leave power and an “open, free” Cuba; says it is removing a drone and missile threat.",
+   "src": [
+    "aj-know",
+    "f24-strike"
+   ]
+  },
+  {
+   "name": "Cuban government",
+   "wants": "Survival of the state and its system; an end to the attacks, the fuel blockade and sanctions, through UN action.",
+   "src": [
+    "un-sc-press",
+    "aj-ties"
+   ]
+  },
+  {
+   "name": "Russia and China",
+   "wants": "Called the Security Council meeting and condemned the strike. Russia has offered to help negotiate.",
+   "src": [
+    "un-sc-press",
+    "aj-know"
+   ]
+  },
+  {
+   "name": "United Nations",
+   "wants": "Restraint and diplomacy; protection of civilians and humanitarian access.",
+   "src": [
+    "un-sg",
+    "un-sc-transcript"
+   ]
+  },
+  {
+   "name": "Caribbean (CARICOM)",
+   "wants": "To mediate; regional stability.",
+   "src": [
+    "aj-react",
+    "f24-strike"
+   ]
+  },
+  {
+   "name": "Europe",
+   "wants": "Mostly critical. France, Spain and Belgium called it contrary to international law; Germany has not seen enough evidence; the UK says it was not involved and cannot support it.",
+   "src": [
+    "aj-react",
+    "aj-uk"
+   ]
+  },
+  {
+   "name": "Latin America",
+   "wants": "Divided. Brazil and Mexico condemned the strike and, with Canada, offered to help start a dialogue; Argentina’s Milei and Colombia’s Abelardo De La Espriella backed the strike.",
+   "src": [
+    "aj-react",
+    "f24-live-fr"
+   ]
+  },
+  {
+   "name": "US Congress",
+   "wants": "Split. Democrats largely condemned the strike and take control in January; some Republicans asked “what is the plan?”.",
+   "src": [
+    "f24-us",
+    "aj-why"
+   ]
+  }
+ ],
+ "disputed": [
+  {
+   "q": "Was there a real threat?",
+   "sides": [
+    {
+     "who": "US government",
+     "label": "Claimed",
+     "text": "The drones and missiles were an “intolerable”, “direct threat to our homeland”.",
+     "src": [
+      "aj-know"
+     ]
+    },
+    {
+     "who": "Cuban government",
+     "label": "Claimed",
+     "text": "No offensive weapons were held at the site; the claim is “slanderous and false”.",
+     "src": [
+      "aj-ties",
+      "aj-live"
+     ]
+    },
+    {
+     "who": "Independent experts",
+     "label": "Analysis",
+     "text": "Experts quoted by AFP said the drones shown were unsophisticated and had limited range. Germany said it had not seen enough evidence.",
+     "src": [
+      "f24-drones",
+      "aj-react"
+     ],
+     "conf": "Medium"
+    }
+   ]
+  },
+  {
+   "q": "Was it legal?",
+   "sides": [
+    {
+     "who": "UN Secretary-General",
+     "label": "Claimed",
+     "text": "A violation of the UN Charter’s ban on the use of force.",
+     "src": [
+      "un-sg"
+     ]
+    },
+    {
+     "who": "US government",
+     "label": "Claimed",
+     "text": "The President “did his duty” to protect the American homeland.",
+     "src": [
+      "un-sc-live"
+     ]
+    }
+   ]
+  },
+  {
+   "q": "Who is to blame for the humanitarian crisis?",
+   "sides": [
+    {
+     "who": "UN human rights officials",
+     "label": "Claimed",
+     "text": "US fuel restrictions and extraterritorial sanctions are “directly harming Cubans, especially the most vulnerable”.",
+     "src": [
+      "un-turk",
+      "ohchr-aug"
+     ]
+    },
+    {
+     "who": "Supporters of US pressure",
+     "label": "Claimed",
+     "text": "Some members of Congress argue pressure is needed to force a change of government, while acknowledging it may increase suffering in the short term.",
+     "src": [
+      "crs-eo"
+     ]
+    },
+    {
+     "who": "Context",
+     "label": "Confirmed",
+     "text": "The economy had already shrunk about 15% between 2018 and 2025, before the 2026 blockade.",
+     "src": [
+      "un-hum-dec"
+     ]
+    }
+   ]
+  }
+ ],
+ "scenarios": {
+  "horizon": "by 31 January 2027",
+  "confidence": "Low",
+  "items": [
+   {
+    "name": "Armed stand-off",
+    "p": 50,
+    "text": "No further strikes, but pressure, threats and contested talks continue."
+   },
+   {
+    "name": "Further limited strikes",
+    "p": 35,
+    "text": "More US strikes on military sites. Trump has said “we’re not finished”.",
+    "src": [
+     "aj-why"
+    ]
+   },
+   {
+    "name": "A deal or real de-escalation",
+    "p": 10,
+    "text": "Public agreement on talks or terms, possibly with Caribbean or other mediation."
+   },
+   {
+    "name": "Wider war",
+    "p": 5,
+    "text": "A sustained air campaign or a ground operation."
+   }
+  ],
+  "note": "These probabilities are our own judgement, not a source’s. They will be scored publicly once the deadline passes.",
+  "watch": [
+   "Whether the US publishes the “terms” Rubio is said to be delivering, and Cuba’s answer",
+   "More US forces near Cuba or at Guantánamo Bay",
+   "Any vote on a Security Council resolution, and a General Assembly session",
+   "Russian or Chinese ships, fuel or aid arriving in Cuba",
+   "Moves in the new Congress to limit military action",
+   "OCHA’s monthly reports on blackouts, water and food",
+   "Any rise in people leaving Cuba by sea"
+  ]
+ },
+ "connected": [
+  {
+   "name": "Venezuela after Maduro",
+   "why": "Loss of Venezuelan oil and political support triggered Cuba’s 2026 energy collapse.",
+   "match": "Venezuela"
+  },
+  {
+   "name": "Caribbean migration",
+   "why": "1–2 million Cubans have left since 2022; further collapse could push more to sea.",
+   "match": null
+  },
+  {
+   "name": "US relations with Russia and China",
+   "why": "Both called the UN meeting and back Havana; any military aid would raise the stakes.",
+   "match": "Russia"
+  },
+  {
+   "name": "Iran",
+   "why": "One analyst quoted by Al Jazeera links the strike to the failure of the US war with Iran.",
+   "match": "Iran",
+   "src": [
+    "aj-why"
+   ]
+  }
+ ],
+ "approved": true,
+ "access_notes": [
+  "Searches limited to AP, BBC, Deutsche Welle and Britannica were refused, so none of their reporting is used here.",
+  "France 24’s analysis “Direct threat or pretext?” refused automated access, so it is not cited. AFP’s report on the same question is used instead.",
+  "The US Congressional Research Service note IN12650 and the UN press release SC/16560 refused direct reading. They are cited from their published summaries only.",
+  "The full UN Security Council transcript could not be retrieved. It is cited from its published summary only."
+ ]
+}
